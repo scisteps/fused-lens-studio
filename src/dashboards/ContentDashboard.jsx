@@ -1327,7 +1327,7 @@ export default function ContentDashboard() {
                 />
               </Field>
 
-              {/* <div
+              <div
                 style={{
                   fontSize: 13,
                   lineHeight: 1.5,
@@ -1353,7 +1353,7 @@ export default function ContentDashboard() {
                   : `FINISHED — the offer closed on ${promoEndLabel(
                       feePromoNow
                     )}, so the ordinary fees and deadlines are shown again.`}
-              </div> */}
+              </div>
             </div>
 
             {(membership.categories || []).map(

@@ -219,9 +219,11 @@
 .auth__group-title {
   padding: 0 0.55rem;
   font-family: var(--font-body);
-  font-size: 0.68rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0.2em;
+  top: 40;
+  position: relative;
+  letter-spacing: 0.em;
   text-transform: uppercase;
   color: var(--color-accent, #a1a1a1);
 }
@@ -476,13 +478,14 @@
 
 /* ============================================================
    SIGN-UP ONLY — white card, crane walkway on top,
-   fieldsets keep their own tint but retuned for a light card.
+   fieldsets as dark slabs with light ink inside that white card.
    Scoped so Login.jsx is unaffected.
    ============================================================ */
 
 /* The signup card goes WHITE. Everything around the fieldsets —
-   the card padding — is white. The blurred backdrop shows only
-   outside the card. */
+   the card padding, the walkway, the heading, the footer — is white.
+   The fieldsets themselves are dark islands (see below). The blurred
+   backdrop shows only outside the card. */
 .auth__card--signup {
   /* Horizontal padding lives in a variable so the crane track can reach the
      card's edges (negative margin) without hard-coding the same number twice. */
@@ -559,64 +562,121 @@
   color: var(--color-ash, #6b6b6b);
 }
 
-/* ---------- Fieldsets: keep their own tint, retuned for white ---------- */
+/* ---------- Fieldsets: dark slabs on the white card ----------
+   The card itself stays white — walkway, heading, subtitle and footer —
+   but every <fieldset> the member fills in is a dark island: dark slab,
+   light ink, dark-styled inputs. The base .auth__group rules already
+   assume a dark card, so here the slab only needs its colour; the ink and
+   fields inherit the dark treatment that used to be undone by the
+   white-card overrides below. */
 
 .auth__card--signup .auth__group {
-  background: rgba(20, 20, 20, 0.03);
-  border: 1px solid rgba(20, 20, 20, 0.12);
+  position: relative;              /* anchor for the lifted title */
+  /* The title sits ABOVE the slab on the white card (see below), so the
+     slab reserves the white strip above it for the title and keeps a full
+     top padding of its own instead of the legend's slot. */
+  padding-top: 1.2rem;
+  margin-top: 1.15rem;
+  background: var(--color-charcoal, #141414);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--color-white, #ffffff);
+  /* Native widgets inside the slab — the date-picker icon, the select
+     popup, scrollbars — should render in the dark scheme too, not in the
+     OS light scheme where they'd wash out against the dark field. */
+  color-scheme: dark;
 }
 
+/* The block the category picks for you stays a slightly lifted slab so it
+   still reads as a direct answer to the select above it. */
 .auth__card--signup .auth__group--conditional {
-  background: rgba(20, 20, 20, 0.055);
-  border-color: rgba(20, 20, 20, 0.2);
+  background: color-mix(in srgb, var(--color-charcoal, #141414) 94%, #ffffff);
+  border-color: rgba(255, 255, 255, 0.18);
 }
+
+/* ---------- Group titles sit on the light card, above the slab ----------
+   The <legend> keeps its meaning for assistive tech but is lifted out of
+   the dark slab so it reads fully on the white card instead of straddling
+   the slab's top edge. */
 
 .auth__card--signup .auth__group-title {
-  color: var(--color-charcoal, #141414);
+  position: absolute;
+  top: 0;
+  left: 1.25rem;                  /* aligns with the fields' left edge */
+  margin: 0;
+  padding: 0;
+  transform: translateY(calc(-100% - 0.35rem));
+  color: var(--color-accent, #353535);
 }
 
-/* ---------- Labels, hints, errors on a white card ---------- */
+/* ---------- Ink inside the dark slabs ---------- */
 
 .auth__card--signup .auth__label {
-  color: #4b4b4b;
+  color: var(--color-pearl, #d4d4d4);
 }
 
 .auth__card--signup .auth__hint {
-  color: #6b6b6b;
+  color: var(--color-silver, #9a9a9a);
 }
 
 .auth__card--signup .auth__error-text {
+  color: var(--color-error, #666666);
+}
+
+/* Word counter under the bio — unstyled until now; on the dark slab it
+   needs an explicit tone so it reads as meta, not body copy. */
+.auth__card--signup .auth__counter {
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--color-silver, #9a9a9a);
+}
+
+.auth__card--signup .auth__counter.is-over {
   color: var(--color-error, #FD6500);
 }
 
-/* ---------- Inputs on a white card ---------- */
+/* ---------- Inputs inside the dark slabs ----------
+   Every input, select and textarea on this form lives inside a fieldset,
+   so the dark treatment is the base .auth__field rule showing through —
+   re-asserted at higher specificity here so it can't be silently
+   overridden by a white-card tweak again. */
 
-.auth__card--signup .auth__field input,
-.auth__card--signup .auth__field select,
-.auth__card--signup .auth__field textarea {
-  background: #ffffff;
-  color: var(--color-charcoal, #141414);
-  border: 1px solid rgba(20, 20, 20, 0.18);
+.auth__card--signup .auth__group input,
+.auth__card--signup .auth__group select,
+.auth__card--signup .auth__group textarea {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--color-white, #ffffff);
 }
 
-.auth__card--signup .auth__field input::placeholder,
-.auth__card--signup .auth__field textarea::placeholder {
-  color: rgba(20, 20, 20, 0.35);
+.auth__card--signup .auth__group input::placeholder,
+.auth__card--signup .auth__group textarea::placeholder {
+  color: rgba(255, 255, 255, 0.35);
 }
 
-.auth__card--signup .auth__field input:focus,
-.auth__card--signup .auth__field select:focus,
-.auth__card--signup .auth__field textarea:focus {
+.auth__card--signup .auth__group input:focus,
+.auth__card--signup .auth__group select:focus,
+.auth__card--signup .auth__group textarea:focus {
   border-color: var(--color-orange, #FD6500);
-  background: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
 }
 
-.auth__card--signup .auth__field select option {
-  background: #ffffff;
-  color: var(--color-charcoal, #141414);
+.auth__card--signup .auth__group select option {
+  background: var(--color-charcoal, #141414);
+  color: var(--color-white, #ffffff);
 }
 
-/* ---------- Alerts + footer link on white ---------- */
+/* ---------- Alerts + footer link on white ----------
+   The form-level alert sits on the white card OUTSIDE every fieldset, so
+   it keeps the light treatment — but the default alert ink is lifted
+   toward white for dark cards, which washes out here. Re-anchor it. */
+
+.auth__card--signup .auth__alert--error {
+  color: color-mix(in srgb, var(--color-error, #FD6500) 65%, #141414);
+}
+
+.auth__card--signup .auth__alert--success {
+  color: var(--color-success, #0C7923);
+}
 
 .auth__card--signup .auth__switch {
   color: var(--color-ash, #6b6b6b);

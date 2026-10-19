@@ -97,6 +97,16 @@ export function Membership() {
             {membership.title || 'Membership'}
           </span>
           <h2 className="section-title">Guild Membership</h2>
+          {/* Free vs premium in one breath: joining is free for the first
+              six months, and the premium version of the category is an
+              optional upgrade paid at that category's fee. Kept to two
+              short sentences on purpose — the fee cards below carry the
+              amounts. */}
+          <p className="membership__intro">
+            Sign up and get a <strong>free membership for 6 months</strong>.
+            Upgrade to <strong>premium</strong> any time by paying your
+            category&rsquo;s fee.
+          </p>
         </motion.div>
 
         {/* Lead with what members actually get — one benefit at a time, 5s each */}

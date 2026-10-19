@@ -52,7 +52,7 @@ const CARD_MOTION = {
 // through the useEffect below.
 const CRANE_TWEEN = {
   duration: 20,        // seconds for the full left → right crossing
-  repeatDelay: 3,   // seconds the crane stays off-screen before re-entering
+  repeatDelay: 2,   // seconds the crane stays off-screen before re-entering
   overshoot: 0.15,    // fraction of the crane's own width past each edge
   loop: true          // set false for a single pass
 }
@@ -656,9 +656,10 @@ export function SignUp() {
 
           {/* ══ DIGITAL DETAILS ═══════════════════════════════════════════ */}
           <fieldset className="auth__group">
-            <legend className="auth__group-title">Digital details</legend>
 
             <div className="auth__field">
+                          <legend className="auth__group-title">Digital details</legend>
+
               <label className="auth__label" htmlFor="su-email">
                 Email address
               </label>
@@ -764,6 +765,8 @@ export function SignUp() {
             <fieldset className="auth__group auth__group--conditional">
               <legend className="auth__group-title">Your institution</legend>
               <div className="auth__field">
+                              <legend className="auth__group-title">Your institution</legend>
+
                 <label className="auth__label" htmlFor="su-school">
                   School / institution
                 </label>
