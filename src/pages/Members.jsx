@@ -77,14 +77,26 @@ export function Members() {
                     {image ? (
                       <img src={image} alt={member.name} loading="lazy" />
                     ) : (
-                      <div className="members__portrait-fallback">
-                        {member.name?.split(' ').map(name => name[0]).join('')}
+                      /* No photo — the default profile icon, so a photo-less
+                         member still has a portrait instead of a blank or
+                         broken image. Marked decorative: the member's name
+                         in the row already carries the identity. */
+                      <div className="members__portrait-fallback" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" width="55%" height="55%" fill="currentColor" focusable="false">
+                          <path d="M12 12a4.6 4.6 0 1 0 0-9.2A4.6 4.6 0 0 0 12 12Zm0 1.8c-3.9 0-7.4 2-7.4 4.5V21h14.8v-2.7c0-2.5-3.5-4.5-7.4-4.5Z" />
+                        </svg>
                       </div>
                     )}
                   </div>
                   <div className="members__details">
                     <h3 className="members__name">{member.name}</h3>
                     <p className="members__role">{member.role}</p>
+                    {/* The optional extra info the secretariat writes per member
+                        from the CMS (quote, notable work, contact note). Only
+                        rendered when present. */}
+                    {member.extraInfo && (
+                      <p className="members__extra">{member.extraInfo}</p>
+                    )}
                     {/* <p className="members__meta">
                       {[member.expertise, member.joined && `Since ${new Date(`${member.joined}T00:00:00`).toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}`]
                         .filter(Boolean)

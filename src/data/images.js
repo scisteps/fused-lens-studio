@@ -19,7 +19,6 @@ import Ray from '../Images/Ray.png'
 import jay from '../Images/Jay.png'
 import juliet from '../Images/Juliet.png'
 import Alex from '../Images/Alex.png'
-
 import jagwe from '../Images/jagwe.jpg';
 import jagwe2 from '../Images/jagwe2.jpg';
 

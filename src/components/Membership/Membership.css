@@ -385,17 +385,28 @@
   margin-top: var(--space-md);
 }
 
+/* ---------- Fee: one number, one surface ----------
+   The fee used to be plain green text, which vanished on the green card
+   (green on green), fought the orange fill, and turned near-black in the
+   royal/gold themes where --color-secondary-light is dark. It now sits in
+   its own white pill with a single accent ink — deep green — so the amount
+   reads on every card fill (white, orange, green), in every state (resting,
+   open, hover), on the dark Apply modal, and in every theme: neither the
+   pill nor the ink is themed. */
 .membership__category-fee {
-  display: block;   /* see .membership__category-details */
+  display: inline-block;   /* see .membership__category-details */
   margin: 0 0 var(--space-sm);
+  padding: 0.35rem 0.85rem;
   font-size: 1.05rem;
-  font-weight: 600;
+  background: #ffffff;
+  border: 1px solid rgba(12, 121, 35, 0.25);
+  border-radius: 999px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
 }
 
-/* Fee is always green */
 .membership__category-fee,
 .membership__category-fee strong {
-  color: var(--color-secondary-light, #2a9d43) !important;
+  color: var(--color-secondary, #0C7923);
   font-weight: 700;
 }
 
@@ -481,23 +492,23 @@
 }
 
 .membership__category:hover .membership__category-description,
-.membership__category:hover .membership__category-fee,
-.membership__category:focus-visible .membership__category-description,
-.membership__category:focus-visible .membership__category-fee {
+.membership__category:focus-visible .membership__category-description {
   color: rgba(255, 255, 255, 0.9) !important;
 }
 
+/* The fee pill is its own surface, so it keeps its white fill and green ink
+   when the card behind it darkens on hover. */
 .membership__category:hover .membership__category-description strong,
-.membership__category:hover .membership__category-fee strong,
-.membership__category:focus-visible .membership__category-description strong,
-.membership__category:focus-visible .membership__category-fee strong {
+.membership__category:focus-visible .membership__category-description strong {
   color: #ffffff !important;
   text-decoration: none;
 }
 
 /* ============================================================
-   OPEN â€” card KEEPS its resting background.
+   OPEN — card KEEPS its resting background.
    Only the category TITLE turns orange.
+   (The fee is not recoloured here: its white pill already reads
+   on every fill, open or closed — see .membership__category-fee.)
    ============================================================ */
 .membership__category.is-open .membership__category-name {
   color: var(--color-accent, #FD6500) !important;
@@ -507,15 +518,6 @@
   color: var(--color-accent, #FD6500) !important;
   background: rgba(var(--color-accent-rgb, 253, 101, 0), 0.12);
   border-color: rgba(var(--color-accent-rgb, 253, 101, 0), 0.6);
-}
-
-.membership__category.is-open .membership__category-fee,
-.membership__category.is-open .membership__category-fee strong {
-  color: var(--color-secondary, #0C7923) !important;
-}
-.membership__category--green.is-open .membership__category-fee,
-.membership__category--green.is-open .membership__category-fee strong {
-  color: var(--color-secondary-light, #2a9d43) !important;
 }
 
 /* ---------- Resting-state colors (per variant) ---------- */
@@ -1376,15 +1378,12 @@
   line-height: 1.35;
 }
 
-/* Price is always the green we use for fees across the site. */
+/* The pill only needs a tighter footprint here — its white fill and green
+   ink come from .membership__category-fee and are deliberately not
+   overridden, so the fee reads identically selected or not. */
 .apply-modal__category-fee {
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-secondary-light, #2a9d43);
-}
-
-.apply-modal__category.is-selected .apply-modal__category-fee {
-  color: var(--color-secondary-light, #2a9d43);
 }
 
 /* The offer, repeated at the point of application so it cannot contradict
@@ -1536,4 +1535,5 @@
     font-size: 0.95rem;
   }
 }
-
+
+

@@ -149,16 +149,20 @@
   filter: saturate(0.92);
 }
 
+/* Default profile icon when a member has no photo: the person silhouette
+   inside the same circle, on the accent gradient. */
 .members__portrait-fallback {
   width: 100%;
   height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 2rem;
-  font-weight: 700;
   color: var(--color-white);
   background: var(--gradient-accent);
+}
+
+.members__portrait-fallback svg {
+  display: block;
 }
 
 /* ---------- Details ---------- */
@@ -181,6 +185,17 @@
   letter-spacing: 0.18em;
   text-transform: uppercase;
   margin: 0 0 0.6rem;
+}
+
+/* The optional extra info the secretariat writes per member from the CMS
+   (quote, notable work, contact note). Sits under the role; hidden when
+   the field is blank. */
+.members__extra {
+  color: var(--color-pearl);
+  font-size: 0.92rem;
+  line-height: 1.65;
+  margin: 0 0 0.4rem;
+  max-width: 60ch;
 }
 
 .members__meta {
