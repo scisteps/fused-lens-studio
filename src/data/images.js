@@ -192,6 +192,8 @@ export const imageOptions = [
 { id: 'jay',    label: 'jay',    src: jay },
 { id: 'juliet', label: 'juliet', src: juliet },
 { id: 'Alex', label: 'Alex', src: Alex },
+  { id: 'default-member', label: 'Generic member placeholder', src: '/images/member-placeholder.jpg' },
+  { id: 'u24', label: 'u24', src: '/images/u24.jpg' },
 
   { id: 'jagwe2', label: 'Jagwe group', src: jagwe2 }
 ]

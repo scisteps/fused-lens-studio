@@ -31,7 +31,7 @@ const BACKDROP_IMAGES = [
   ...new Set(heroSlides.map((slide) => slide.image).filter(Boolean))
 ]
 
-/** "Jane Aciro" → "JA" — the avatar when a member has no photo on the card. */
+/** "Jane Aciro" → "JA" — the fallback avatar when a member has no photo. */
 function initialsOf(name) {
   return String(name || '')
     .trim()
@@ -64,6 +64,112 @@ function byNewest(a, b) {
   return toMillis(b.createdAt) - toMillis(a.createdAt)
 }
 
+/** Avatar that prefers a real photo, falls back to initials. Never broken. */
+function Avatar({ entry, size = 56 }) {
+  const src = entry.avatarUrl || entry.photoURL || entry.image
+  if (src) {
+    return (
+      <img
+        className="portfolio__avatar portfolio__avatar--img"
+        src={src}
+        alt=""
+        width={size}
+        height={size}
+        loading="lazy"
+      />
+    )
+  }
+  return (
+    <span className="portfolio__avatar" aria-hidden="true">
+      {initialsOf(entry.name) || '—'}
+    </span>
+  )
+}
+
+/** Optional skill chips — every field is guarded so absence is fine. */
+function SkillChips({ entry }) {
+  const raw = entry.skills || entry.tags || entry.expertise
+  const skills = Array.isArray(raw)
+    ? raw
+    : typeof raw === 'string'
+      ? raw.split(',').map((s) => s.trim()).filter(Boolean)
+      : []
+  if (!skills.length) return null
+  return (
+    <ul className="portfolio__skills">
+      {skills.slice(0, 4).map((skill) => (
+        <li key={skill} className="portfolio__skill">{skill}</li>
+      ))}
+    </ul>
+  )
+}
+
+function Card({ entry, index = 0, featured = false }) {
+  const links = portfolioEntries(entry.portfolio)
+  const detailValue = entry.isStudent ? entry.school : entry.profession
+  const detailLabel = entry.isStudent ? 'Institution' : 'Profession'
+  const cover = entry.coverUrl || entry.workSample
+
+  return (
+    <motion.li
+      className={`portfolio__card${featured ? ' portfolio__card--featured' : ''}`}
+      initial={{ opacity: 0, y: 30 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.55, delay: Math.min(index * 0.05, 0.35) }}
+    >
+      {cover && (
+        <div className="portfolio__cover" aria-hidden="true">
+          <img src={cover} alt="" loading="lazy" />
+        </div>
+      )}
+
+      <div className="portfolio__card-head">
+        <Avatar entry={entry} />
+        <div className="portfolio__identity">
+          <h2 className="portfolio__name">{entry.name || 'Member'}</h2>
+          <span className="portfolio__category">
+            {categoryLabel(entry.category) || 'Member'}
+          </span>
+        </div>
+      </div>
+
+      {detailValue && (
+        <p className="portfolio__detail">
+          <span className="portfolio__detail-label">{detailLabel}</span>
+          <span className="portfolio__detail-value">{detailValue}</span>
+        </p>
+      )}
+
+      <SkillChips entry={entry} />
+
+      {entry.about && <p className="portfolio__about">{entry.about}</p>}
+
+      <div className="portfolio__links">
+        {links.length > 0 ? (
+          links.map((link) => (
+            <a
+              key={link.id}
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="portfolio__link"
+            >
+              <span className="portfolio__link-label">{link.label}</span>
+              <span className="portfolio__link-host">{hostOf(link.url)}</span>
+            </a>
+          ))
+        ) : (
+          <span className="portfolio__link-empty">No links shared yet.</span>
+        )}
+      </div>
+
+      <Link to={`/member/${entry.id}`} className="portfolio__view">
+        View full profile →
+      </Link>
+    </motion.li>
+  )
+}
 
 export function Portfolio() {
   const [members, setMembers] = useState([])
@@ -73,8 +179,6 @@ export function Portfolio() {
   const [activeCategory, setActiveCategory] = useState('all')
 
   useEffect(() => {
-    // orderBy on createdAt: newest first. A member written before this field
-    // existed simply lands in the "no timestamp" group at the end.
     const q = query(
       collection(db, MEMBER_PORTFOLIOS_COLLECTION),
       orderBy('createdAt', 'desc')
@@ -101,8 +205,7 @@ export function Portfolio() {
     return unsub
   }, [])
 
-  // Every category present in the data, in a stable, human order — so the
-  // filter only offers chips that actually have members behind them.
+  // Every category present in the data, in a stable, human order.
   const categories = useMemo(() => {
     const present = new Set()
     members.forEach((entry) => {
@@ -128,7 +231,8 @@ export function Portfolio() {
           entry.profession,
           entry.school,
           entry.about,
-          categoryLabel(entry.category)
+          categoryLabel(entry.category),
+          Array.isArray(entry.skills) ? entry.skills.join(' ') : entry.skills,
         ]
           .filter(Boolean)
           .join(' ')
@@ -137,18 +241,23 @@ export function Portfolio() {
       })
   }, [members, search, activeCategory])
 
+  // Featured strip: only when nothing is filtered, so it never duplicates the
+  // grid's own results while the user is actively searching.
+  const isFiltering = !!search.trim() || activeCategory !== 'all'
+  const featured = !isFiltering && !loading ? [...members].sort(byNewest).slice(0, 3) : []
+
   return (
     <main className="portfolio page">
-      {/* Blurred backdrop + dark wash, so the page reads as part of the site. */}
       <div className="portfolio__bg" aria-hidden="true">
         {BACKDROP_IMAGES.map((src, index) => (
           <div
             key={src + index}
             className="portfolio__bg-slide"
-            style={{ backgroundImage: `url(${src})` }}
+            style={{ backgroundImage: `url(${src})`, animationDelay: `${index * 8}s` }}
           />
         ))}
         <div className="portfolio__bg-overlay" />
+        <div className="portfolio__grain" />
       </div>
 
       {/* ── Hero ─────────────────────────────────────────────────────────── */}
@@ -161,19 +270,41 @@ export function Portfolio() {
             transition={{ duration: 0.8 }}
           >
             <span className="portfolio__eyebrow">Animation Guild Uganda</span>
-            <h1 className="portfolio__title">Member Portfolio</h1>
+            <h1 className="portfolio__title">
+              The people <em>behind</em> the frames.
+            </h1>
             <p className="portfolio__subtitle">
-              The animators, studios and students who make up the Guild — with
-              the work they share and a line about themselves.
+              Animators, illustrators, studios and students — the makers shaping
+              Uganda's animation scene. Browse their work, follow their links,
+              and reach out.
             </p>
             <p className="portfolio__count">
               {loading
-                ? '…'
-                : `${filtered.length} ${filtered.length === 1 ? 'member' : 'members'}`}
+                ? 'Loading…'
+                : `${filtered.length} ${filtered.length === 1 ? 'member' : 'members'}${isFiltering ? ' match' : ''}`}
             </p>
           </motion.div>
         </div>
       </section>
+
+      {/* ── Featured / spotlight ─────────────────────────────────────────── */}
+      {featured.length > 0 && (
+        <section className="portfolio__featured">
+          <div className="container">
+            <div className="portfolio__featured-head">
+              <span className="portfolio__section-label">Just joined</span>
+              <Link to="/signup" className="portfolio__featured-cta">
+                Join them →
+              </Link>
+            </div>
+            <ul className="portfolio__featured-grid">
+              {featured.map((entry, index) => (
+                <Card key={entry.id} entry={entry} index={index} featured />
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
 
       {/* ── Controls: search + category filter ───────────────────────────── */}
       <section className="portfolio__controls">
@@ -235,11 +366,11 @@ export function Portfolio() {
           ) : filtered.length === 0 ? (
             <div className="portfolio__status">
               <p>
-                {search || activeCategory !== 'all'
+                {isFiltering
                   ? 'No members match your search.'
                   : 'No members have joined yet — be the first.'}
               </p>
-              {!search && activeCategory === 'all' && (
+              {!isFiltering && (
                 <Link to="/signup" className="portfolio__empty-cta">
                   Join the Guild
                 </Link>
@@ -247,69 +378,19 @@ export function Portfolio() {
             </div>
           ) : (
             <ul className="portfolio__grid">
-              {filtered.map((entry, index) => {
-                const links = portfolioEntries(entry.portfolio)
-                const detailValue = entry.isStudent ? entry.school : entry.profession
-                const detailLabel = entry.isStudent ? 'Institution' : 'Profession'
-
-                return (
-                  <motion.li
-                    key={entry.id}
-                    className="portfolio__card"
-                    initial={{ opacity: 0, y: 30 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    viewport={{ once: true, margin: '-60px' }}
-                    transition={{ duration: 0.6, delay: Math.min(index * 0.06, 0.4) }}
-                  >
-                    <div className="portfolio__card-head">
-                      <span className="portfolio__avatar" aria-hidden="true">
-                        {initialsOf(entry.name) || '—'}
-                      </span>
-                      <div className="portfolio__identity">
-                        <h2 className="portfolio__name">{entry.name || 'Member'}</h2>
-                        <span className="portfolio__category">
-                          {categoryLabel(entry.category) || 'Member'}
-                        </span>
-                      </div>
-                    </div>
-
-                    {detailValue && (
-                      <p className="portfolio__detail">
-                        <span className="portfolio__detail-label">{detailLabel}</span>
-                        <span className="portfolio__detail-value">{detailValue}</span>
-                      </p>
-                    )}
-
-                    {/* The 50-word "tell us about yourself" note. Omitted
-                        entirely when a member left it blank. */}
-                    {entry.about && <p className="portfolio__about">{entry.about}</p>}
-
-                    <div className="portfolio__links">
-                      {links.length > 0 ? (
-                        links.map((link) => (
-                          <a
-                            key={link.id}
-                            href={link.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="portfolio__link"
-                          >
-                            <span className="portfolio__link-label">{link.label}</span>
-                            <span className="portfolio__link-host">{hostOf(link.url)}</span>
-                          </a>
-                        ))
-                      ) : (
-                        <span className="portfolio__link-empty">No links shared yet.</span>
-                      )}
-                    </div>
-
-                    <Link to={`/member/${entry.id}`} className="portfolio__view">
-                      View full profile →
-                    </Link>
-                  </motion.li>
-                )
-              })}
+              {filtered.map((entry, index) => (
+                <Card key={entry.id} entry={entry} index={index} />
+              ))}
             </ul>
+          )}
+
+          {!loading && !failed && filtered.length > 0 && (
+            <div className="portfolio__join-strip">
+              <p>Are you an animator or artist in Uganda?</p>
+              <Link to="/signup" className="portfolio__empty-cta">
+                Add your portfolio
+              </Link>
+            </div>
           )}
         </div>
       </section>

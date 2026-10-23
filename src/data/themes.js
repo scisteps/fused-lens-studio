@@ -20,7 +20,7 @@
 //   Change a theme's `intro` to point at a different file and the preloader
 //   follows. See <Preloader /> for how it is resolved.
 
-import greyCrane from '../jsons/greycrane.json'
+import greyCrane from '../jsons/gencrane.json'
 // The filename genuinely contains a space, so it needs the full quoted path.
 import orangeCrane from '../jsons/orange crane.json'
 import goldCrane from '../jsons/goldcrane.json'
