@@ -81,6 +81,7 @@ function emptyForm() {
     category: '',
     school: '',      // students only
     profession: '',  // everyone else
+    consent: false,
     // Portfolio — a { linkedin: '…', behance: '…' } map
     portfolio: emptyPortfolio(),
     // Optional "tell us about yourself" note (up to 50 words), shown on the
@@ -160,6 +161,11 @@ function validate(form) {
   const aboutWords = aboutWordCount(form.about)
   if (aboutWords > MAX_ABOUT_WORDS) {
     errors.about = `That is ${aboutWords} words — please keep it to ${MAX_ABOUT_WORDS} or fewer.`
+  }
+
+  // Consent to share information with trusted sources
+  if (!form.consent) {
+    errors.consent = 'You must agree to share information with trusted sources for connections and opportunities.'
   }
 
   return errors
@@ -882,6 +888,20 @@ export function SignUp() {
           {formError && (
             <p className="auth__alert auth__alert--error">{formError}</p>
           )}
+
+          {/* Consent to share information with trusted sources */}
+          <div className="auth__group">
+            <input type="checkbox" id="su-consent" onChange={update('consent')} required />
+            <label htmlFor="su-consent" className="auth__label">
+I consent to being considered for relevant opportunities and to having my profile shared with organisations that may offer them.         </label>
+          </div>
+
+          {/* Membership is free */}
+          <div className="auth__group">
+            <label htmlFor="su-membership-free" className="auth__label auth__hint">
+              Membership is free — gain full access to the Guild community
+            </label>
+          </div>
 
           {/* Submit + switch link live INSIDE the form so Enter submits. */}
           <div className="auth__actions">

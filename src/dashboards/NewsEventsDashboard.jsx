@@ -12,10 +12,12 @@ const STORAGE_KEY = 'news-events'
 const COLLECTION_VERSION = 2
 
 const CATEGORIES = [
+
   { id: 'event', label: 'Event' },
   { id: 'workshop', label: 'Workshop' },
   { id: 'news', label: 'News' },
   { id: 'showcase', label: 'Showcase' }
+  
 ]
 
 const DEFAULT_ITEMS = [
