@@ -24,7 +24,7 @@ import jagwe2 from '../Images/jagwe2.jpg';
 import banners from '../Images/ncdc/banners.jpg';
 import Meeting from '../Images/ncdc/Meeting.jpg';
 import Memo from '../Images/ncdc/Memo.jpg';
-import Team from '../Images/ncdc/Team.jpg';
+import Team from '../Images/ncdc/team.jpg';
 
 export const heroSlides = [
   {
