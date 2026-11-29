@@ -28,6 +28,8 @@ import Team from '../Images/ncdc/team.jpg';
 
 import aoaac from '../Images/alex/aoaac.jpg';
 import aoaac2 from '../Images/alex/aoaac2.jpg';
+import afriff from '../Images/alex/afriff.jpg';
+import ikon from '../Images/alex/ikon.jpg';
 
 export const heroSlides = [
   {
@@ -203,6 +205,8 @@ export const imageOptions = [
   { id: 'default-member', label: 'Generic member placeholder', src: '/images/member-placeholder.jpg' },
   { id: 'Team', label: 'Team', src:Team },
     { id: 'aoaac', label: 'aoaac', src:aoaac },
+    { id: 'ikon', label: 'ikon', src:ikon },
+    { id: 'afriff', label: 'afriff', src:afriff },
 
   { id: 'Meeting', label: 'Meeting', src:Meeting},
   { id: 'banners', label: 'banners', src:banners  },
