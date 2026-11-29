@@ -127,15 +127,18 @@ router.post('/', async (req, res) => {
       return res.json(fallbackReply(signedIn))
     }
 
-    if (isRefusal(llmText)) {
-      return res.json(refusalReply(signedIn))
-    }
+      console.info('[assistant] raw LLM reply:', JSON.stringify(llmText))
 
     const parsed = parseReply(llmText, retrieved)
+    console.info('[assistant] parsed:', JSON.stringify({
+      say: parsed.say,
+      sources: parsed.sources,
+      hasValidSource: parsed.hasValidSource,
+    }))
+
     if (isUngrounded(parsed)) {
       return res.json(refusalReply(signedIn))
     }
-
     const actions = []
     if (parsed.autoAction) actions.push(parsed.autoAction)
     actions.push(...parsed.actions)

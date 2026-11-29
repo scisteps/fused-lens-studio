@@ -97,7 +97,9 @@ export async function callLLM(systemPrompt, userMessage, { preferCloudflare = tr
   // Try Cloudflare first (unless in cooldown)
   if (preferCloudflare && !inCooldown('cloudflare')) {
     try {
-      return await callCloudflare(systemPrompt, userMessage)
+      const text = await callCloudflare(systemPrompt, userMessage)
+      if (text && text.trim()) return text
+      errors.push('cloudflare: empty response')
     } catch (err) {
       errors.push(`cloudflare: ${err.message}`)
     }
@@ -106,7 +108,9 @@ export async function callLLM(systemPrompt, userMessage, { preferCloudflare = tr
   // Try OpenRouter (unless in cooldown)
   if (!inCooldown('openrouter')) {
     try {
-      return await callOpenRouter(systemPrompt, userMessage)
+      const text = await callOpenRouter(systemPrompt, userMessage)
+      if (text && text.trim()) return text
+      errors.push('openrouter: empty response')
     } catch (err) {
       errors.push(`openrouter: ${err.message}`)
     }
@@ -115,7 +119,9 @@ export async function callLLM(systemPrompt, userMessage, { preferCloudflare = tr
   // Retry Cloudflare if OpenRouter also failed and Cloudflare wasn't tried yet
   if (!preferCloudflare && !inCooldown('cloudflare')) {
     try {
-      return await callCloudflare(systemPrompt, userMessage)
+      const text = await callCloudflare(systemPrompt, userMessage)
+      if (text && text.trim()) return text
+      errors.push('cloudflare retry: empty response')
     } catch (err) {
       errors.push(`cloudflare retry: ${err.message}`)
     }

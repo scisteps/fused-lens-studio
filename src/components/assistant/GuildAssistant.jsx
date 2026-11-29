@@ -4,7 +4,7 @@ import { useNavigate, useLocation } from 'react-router-dom'
 import { useAuth } from '../../lib/useAuth'
 import { useAssistant } from './AssistantProvider'
 import { runAction } from './runAction'
-import { pageById, sectionOf, pageForPath, PAGES } from '../../data/assistantSiteMap.js'
+import { pageById, pageForPath, PAGES } from '../../data/assistantSiteMap.js'
 import './assistant.css'
 
 const STARTER_BUTTONS = [
@@ -17,8 +17,8 @@ const STARTER_BUTTONS = [
 const API_BASE = '/api/guild-assistant'
 
 export function GuildAssistant() {
-  const { isOpen, setIsOpen, messages, addMessage, clearMessages, clientId } = useAssistant()
-  const { user, loading: authLoading } = useAuth()
+  const { isOpen, setIsOpen, messages, addMessage, clientId } = useAssistant()
+  const { user } = useAuth()
   const navigate = useNavigate()
   const location = useLocation()
   const signedIn = !!user
@@ -35,16 +35,15 @@ export function GuildAssistant() {
     if (location.pathname === '/') {
       const timer = setTimeout(() => setHeroHold(false), 3800)
       return () => clearTimeout(timer)
-    } else {
-      setHeroHold(false)
     }
+    setHeroHold(false)
   }, [location.pathname])
 
   useEffect(() => {
     const onKey = (e) => { if (e.key === 'Escape') setIsOpen(false) }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
-  }, [])
+  }, [setIsOpen])
 
   useEffect(() => {
     if (transcriptRef.current) {
@@ -57,11 +56,11 @@ export function GuildAssistant() {
     if (action.type === 'navigate' || action.type === 'scroll') {
       setIsOpen(false)
     }
-  }, [navigate, location.pathname])
+  }, [navigate, location.pathname, setIsOpen])
 
-  const sendMessage = async (e) => {
+  const sendMessage = useCallback(async (e, override) => {
     if (e) e.preventDefault()
-    const text = input.trim()
+    const text = String(override ?? input).trim()
     if (!text || sending) return
 
     const userMsg = { id: Date.now().toString(), role: 'user', text, timestamp: Date.now() }
@@ -75,7 +74,7 @@ export function GuildAssistant() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'X-Assistant-Client': clientId,
+          ...(clientId ? { 'X-Assistant-Client': clientId } : {}),
         },
         body: JSON.stringify({
           message: text,
@@ -83,27 +82,36 @@ export function GuildAssistant() {
           context: {
             pageId: currentPageId,
             signedIn,
-            shownHeadlineIds,
+            shownHeadlineIds: showHeadlineIds,
           },
         }),
       })
 
+      if (!res.ok) {
+        const errText = await res.text().catch(() => '')
+        console.error('[assistant] API error', res.status, errText)
+        throw new Error(`API ${res.status}`)
+      }
+
       const data = await res.json()
+      console.info('[assistant] response', data)
 
       const assistantMsg = {
         id: (Date.now() + 1).toString(),
         role: 'assistant',
         text: data.text || '',
         source: data.source || null,
-        buttons: data.buttons || [],
-        actions: data.actions || [],
-        headlines: data.headlines || [],
+        buttons: Array.isArray(data.buttons) ? data.buttons : [],
+        actions: Array.isArray(data.actions) ? data.actions : [],
+        headlines: Array.isArray(data.headlines) ? data.headlines : [],
         mode: data.mode || 'fallback',
         timestamp: Date.now(),
       }
 
-      if (assistantMsg.headlines && assistantMsg.headlines.length > 0) {
-        setShowHeadlineIds((prev) => [...new Set([...prev, ...assistantMsg.headlines.map((h) => h.id)])])
+      if (assistantMsg.headlines.length > 0) {
+        setShowHeadlineIds((prev) => [
+          ...new Set([...prev, ...assistantMsg.headlines.map((h) => h.id)]),
+        ])
       }
 
       addMessage(assistantMsg)
@@ -111,7 +119,8 @@ export function GuildAssistant() {
       for (const action of assistantMsg.actions) {
         handleAction(action)
       }
-    } catch {
+    } catch (err) {
+      console.error('[assistant] send failed', err)
       addMessage({
         id: (Date.now() + 1).toString(),
         role: 'assistant',
@@ -126,9 +135,11 @@ export function GuildAssistant() {
     } finally {
       setSending(false)
     }
-  }
+  }, [input, sending, messages, clientId, currentPageId, signedIn, showHeadlineIds, addMessage, handleAction])
 
   const handleButtonTap = (button) => {
+    // Navigate first (if the button targets a page), then send its label
+    // as the query so the assistant actually responds.
     if (button.pageId) {
       const page = pageById(button.pageId)
       if (page) {
@@ -136,8 +147,7 @@ export function GuildAssistant() {
         setIsOpen(false)
       }
     }
-    addMessage({ id: Date.now().toString(), role: 'user', text: button.label, timestamp: Date.now() })
-    sendMessage()
+    sendMessage(null, button.label)
   }
 
   const renderMessage = (msg) => {

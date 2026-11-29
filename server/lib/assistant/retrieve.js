@@ -1,6 +1,5 @@
 // server/lib/assistant/retrieve.js
-// Tokenise, synonym expansion, weighted keyword scoring, and the relevance gate.
-// No embeddings — predictable, tunable, works offline.
+// Tokenise, synonym expansion, weighted keyword scoring, relevance gate.
 
 const STOP_WORDS = new Set([
   'a', 'an', 'and', 'are', 'as', 'at', 'be', 'by', 'for', 'from', 'has', 'he',
@@ -12,16 +11,23 @@ const STOP_WORDS = new Set([
   'not', 'no', 'yes', 'ok', 'okay', 'hi', 'hello', 'hey', 'thanks', 'thank',
 ])
 
-// Synonyms map a query term to additional related terms.
-// Used to broaden recall without changing the stored chunks.
 export const SYN = {
-  join: ['membership', 'register', 'signup', 'sign up', 'become'],
-  cost: ['fee', 'price', 'free', 'dues', 'payment', 'pay', 'charge'],
-  leader: ['executive', 'committee', 'president', 'chair', 'secretary', 'treasurer', 'board'],
-  perks: ['benefits', 'advantages', 'what do i get', 'why join'],
-  contact: ['email', 'phone', 'address', 'get in touch', 'reach'],
-  news: ['headlines', 'latest', 'updates', 'what is happening'],
-  signup: ['register', 'join', 'sign up', 'application', 'create account'],
+  join: ['membership', 'register', 'signup', 'sign up', 'become', 'apply', 'application'],
+  cost: ['fee', 'fees', 'price', 'free', 'dues', 'payment', 'pay', 'charge', 'subscription'],
+  leader: ['executive', 'committee', 'president', 'chair', 'secretary', 'treasurer', 'board', 'leadership', 'exco', 'officer'],
+  perks: ['benefits', 'advantages', 'what do i get', 'why join', 'value', 'perks'],
+  contact: ['email', 'phone', 'address', 'get in touch', 'reach', 'contact us', 'kampala'],
+  news: ['headlines', 'latest', 'updates', 'what is happening', 'announcements', 'events'],
+  signup: ['register', 'join', 'sign up', 'application', 'create account', 'account'],
+  guild: ['animation', 'uganda', 'community', 'organisation', 'organization', 'association', 'about', 'mission', 'who we are'],
+  animation: ['animator', 'animators', 'guild', 'cartoon', 'motion', 'vfx'],
+  uganda: ['kampala', 'east africa', 'africa', 'ugandan'],
+  event: ['events', 'workshop', 'workshops', 'meetup', 'meetups', 'screening', 'training', 'festival', 'festivals'],
+  member: ['membership', 'members', 'join', 'register'],
+  founder: ['founders', 'started', 'established', 'history', 'origin'],
+  about: ['guild', 'mission', 'who we are', 'what is'],
+  benefit: ['benefits', 'perks', 'why join', 'what do i get'],
+  category: ['categories', 'professional', 'student', 'studio', 'international', 'honorary'],
 }
 
 export function tokenize(text) {
@@ -39,8 +45,9 @@ function expand(tokens, synMap) {
     if (syns) {
       for (const s of syns) {
         expanded.add(s)
-        // also add individual words from multi-word synonyms
-        s.split(/\s+/).forEach((w) => expanded.add(w))
+        s.split(/\s+/).forEach((w) => {
+          if (w && !STOP_WORDS.has(w)) expanded.add(w)
+        })
       }
     }
   }
@@ -58,8 +65,9 @@ function overlap(queryTokens, targetTokensOrString) {
   return count
 }
 
-// retrieve(message, chunks, { k, min })
 // Returns up to k chunks scoring at least min, sorted by score descending.
+// If nothing reaches min, falls back to the single best positive-scoring chunk
+// so a short one-word query still produces grounded output.
 export function retrieve(message, chunks, { k = 4, min = 2 } = {}) {
   const q = expand(tokenize(message), SYN)
 
@@ -71,14 +79,20 @@ export function retrieve(message, chunks, { k = 4, min = 2 } = {}) {
     return { c, s }
   })
 
-  return scored
+  const passing = scored
     .filter((x) => x.s >= min)
     .sort((a, b) => b.s - a.s)
     .slice(0, k)
     .map((x) => x.c)
+
+  if (passing.length > 0) return passing
+
+  const best = scored
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s)[0]
+  return best ? [best.c] : []
 }
 
-// isLeadershipQuestion checks if the message is about leadership / committee.
 export function isLeadershipQuestion(message) {
   const m = String(message || '').toLowerCase()
   const leaderWords = [
