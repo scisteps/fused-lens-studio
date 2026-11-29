@@ -78,7 +78,7 @@ We provide training, mentorship, collaboration opportunities, and industry conne
   const hasMoreToRead = paragraphs.length > 1
 
   return (
-    <section id="about" className="about section" ref={sectionRef}>
+    <section id="about" className="about section" ref={sectionRef} data-assistant="about">
       <div className="container">
         <h2 className="about__section-title">ABOUT US</h2>
 

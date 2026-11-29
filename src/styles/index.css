@@ -408,6 +408,11 @@ button {
   outline-offset: 2px;
 }
 
+/* Assistant scroll targets — prevent sticky header from covering them */
+[data-assistant] {
+  scroll-margin-top: 90px;
+}
+
 /* Reduced motion */
 @media (prefers-reduced-motion: reduce) {
   *,

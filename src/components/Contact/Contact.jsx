@@ -148,7 +148,7 @@ const handleSubmit = async (e) => {
   if (content.visibility?.contact === false) return null
 
   return (
-    <section id="contact" className="contact section" ref={sectionRef}>
+    <section id="contact" className="contact section" ref={sectionRef} data-assistant="contact">
       <div className="container">
         <motion.div
           className="section-heading"

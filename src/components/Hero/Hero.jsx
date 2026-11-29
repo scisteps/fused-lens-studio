@@ -180,7 +180,7 @@ export function Hero() {
 
   return (
     <>
-      <section id="home" className="hero">
+      <section id="home" className="hero" data-assistant="home">
         {/* Background Slides */}
         <div className="hero__slides" ref={slidesWrapRef} style={{ opacity: 0 }}>
           <AnimatePresence mode="wait">

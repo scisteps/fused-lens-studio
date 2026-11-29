@@ -70,7 +70,7 @@ export function RoadMap() {
   if (content.visibility?.roadmap === false) return null
 
   return (
-    <section id="RoadMap" className="roadmap section section--dark" ref={sectionRef}>
+    <section id="RoadMap" className="roadmap section section--dark" ref={sectionRef} data-assistant="roadmap">
       <div className="container">
         <motion.div
           className="section-heading"

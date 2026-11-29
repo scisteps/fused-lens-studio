@@ -66,7 +66,7 @@ export function Services() {
   if (content.visibility?.services === false) return null
 
   return (
-    <section id="services" className="services section section--dark" ref={sectionRef}>
+    <section id="services" className="services section section--dark" ref={sectionRef} data-assistant="services">
       <div className="container">
         <motion.div
           className="section-heading"

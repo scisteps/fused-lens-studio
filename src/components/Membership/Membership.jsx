@@ -73,7 +73,7 @@ export function Membership() {
   // )}`
 
   return (
-    <section id="membership" className="membership section section--dark">
+    <section id="membership" className="membership section section--dark" data-assistant="membership">
       <div className="membership__bg">
         {bgImageIds.map((imageId, index) => (
           <div

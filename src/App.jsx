@@ -1,5 +1,6 @@
 import { BrowserRouter as Router, Routes, Route, useLocation } from 'react-router-dom'
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { ScrollToPlugin } from 'gsap/ScrollToPlugin'
@@ -21,6 +22,8 @@ import { Login } from './pages/Login'
 import { SignUp } from './pages/SignUp'
 import { Welcome } from './pages/Welcome'
 import { MemberProfile } from './pages/MemberProfile'
+import { AssistantProvider } from './components/assistant/AssistantProvider'
+import { GuildAssistant } from './components/assistant/GuildAssistant'
 
 // Register GSAP plugins
 gsap.registerPlugin(ScrollTrigger, ScrollToPlugin)
@@ -138,6 +141,15 @@ function AppShell() {
         </Routes>
         
         {!isDashboard && <Footer />}
+
+        {/* Guild Assistant — mounted once via portal so it survives route changes
+            and isn't trapped by transformed ancestors (position:fixed bug). */}
+        {createPortal(
+          <AssistantProvider>
+            {!isDashboard && <GuildAssistant />}
+          </AssistantProvider>,
+          document.body
+        )}
       </div>
     </ThemeContext.Provider>
   )

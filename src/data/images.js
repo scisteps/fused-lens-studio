@@ -21,6 +21,10 @@ import juliet from '../Images/Juliet.png'
 import Alex from '../Images/Alex.png'
 import jagwe from '../Images/jagwe.jpg';
 import jagwe2 from '../Images/jagwe2.jpg';
+import banners from '../Images/ncdc/banners.jpg';
+import Meeting from '../Images/ncdc/Meeting.jpg';
+import Memo from '../Images/ncdc/Memo.jpg';
+import Team from '../Images/ncdc/Team.jpg';
 
 export const heroSlides = [
   {
@@ -183,18 +187,20 @@ export const imageOptions = [
   { id: 'denis2', label: 'Denis at work', src: denis2 },
   { id: 'denis3', label: 'Denis group', src: denis3 },
   { id: 'retro', label: 'Retro artwork', src: retro },
+  
   { id: 'native2', label: 'Animation artwork detail', src: native2 },
   { id: 'native3', label: 'Animation artwork close-up', src: native3 },
   { id: 'native4', label: 'Animation artwork scene', src: native4 },
   { id: 'jagwe', label: 'Jagwe', src: jagwe },
     { id: 'sam', label: 'sam', src: sam },
     { id: 'Ray',    label: 'Ray',    src: Ray },
-{ id: 'jay',    label: 'jay',    src: jay },
-{ id: 'juliet', label: 'juliet', src: juliet },
-{ id: 'Alex', label: 'Alex', src: Alex },
+  { id: 'jay',    label: 'jay',    src: jay },
+  { id: 'juliet', label: 'juliet', src: juliet },
+  { id: 'Alex', label: 'Alex', src: Alex },
   { id: 'default-member', label: 'Generic member placeholder', src: '/images/member-placeholder.jpg' },
-  { id: 'u24', label: 'u24', src: '/images/u24.jpg' },
-
+  { id: 'Team', label: 'Team', src:Team },
+  { id: 'Meeting', label: 'Meeting', src:Meeting},
+  { id: 'banners', label: 'banners', src:banners  },
   { id: 'jagwe2', label: 'Jagwe group', src: jagwe2 }
 ]
 
