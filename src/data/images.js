@@ -26,6 +26,9 @@ import Meeting from '../Images/ncdc/Meeting.jpg';
 import Memo from '../Images/ncdc/Memo.jpg';
 import Team from '../Images/ncdc/team.jpg';
 
+import aoaac from '../Images/alex/aoaac.jpg';
+import aoaac2 from '../Images/alex/aoaac2.jpg';
+
 export const heroSlides = [
   {
     id: 1,
@@ -199,6 +202,8 @@ export const imageOptions = [
   { id: 'Alex', label: 'Alex', src: Alex },
   { id: 'default-member', label: 'Generic member placeholder', src: '/images/member-placeholder.jpg' },
   { id: 'Team', label: 'Team', src:Team },
+    { id: 'aoaac', label: 'aoaac', src:aoaac },
+
   { id: 'Meeting', label: 'Meeting', src:Meeting},
   { id: 'banners', label: 'banners', src:banners  },
   { id: 'jagwe2', label: 'Jagwe group', src: jagwe2 }
