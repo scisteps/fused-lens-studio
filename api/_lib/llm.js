@@ -1,15 +1,18 @@
 // api/_lib/llm.js
 // LLM provider chain for the Guild Assistant (safe for Vercel serverless).
 //
-// Providers, tried in LLM_PROVIDER_ORDER (default "cloudflare,openrouter,custom"):
-//   cloudflare : CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN  (+ optional CLOUDFLARE_MODEL)
-//   openrouter : OPENROUTER_API_KEY                            (+ optional OPENROUTER_MODEL)
+// Providers, tried in LLM_PROVIDER_ORDER (default "openrouter,cloudflare,custom"):
+//   openrouter : OPENROUTER_API_KEY                            (+ optional OPENROUTER_MODEL)  ← tried first
+//   cloudflare : CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN  (+ optional CLOUDFLARE_MODEL)  ← fallback
 //   custom     : LLM_API_KEY + LLM_BASE_URL + LLM_MODEL        (any OpenAI-compatible API:
 //                Groq, Together, OpenAI, Mistral, ...)
 //
 // A provider that is not configured is skipped. A provider that answers 401/403/404/410 is
 // parked for 10 minutes (429 for 1 minute) on that warm instance. A total time budget keeps
 // the whole chain inside Vercel's default function limit.
+//
+// If EVERY provider fails, callLLM throws an Error with the full reasons list. The handler
+// must catch that and return a graceful fallback message to the client.
 
 const env = (k) => String(process.env[k] || '').trim()
 const int = (v, d) => {
@@ -38,7 +41,6 @@ function checkStatus(label, res, bodyText) {
   throw new ProviderError(`${label} ${res.status}${bodyText ? `: ${bodyText}` : ''}`, res.status)
 }
 
-// Shared OpenAI-style /chat/completions call (OpenRouter + custom).
 async function chatCompletions({ label, url, key, model, messages, timeoutMs, extraHeaders = {} }) {
   const res = await fetch(url, {
     method: 'POST',
@@ -57,6 +59,26 @@ async function chatCompletions({ label, url, key, model, messages, timeoutMs, ex
 }
 
 const PROVIDERS = {
+  openrouter: {
+    needs: 'OPENROUTER_API_KEY',
+    configured: () => !!env('OPENROUTER_API_KEY'),
+    model: () => env('OPENROUTER_MODEL') || 'meta-llama/llama-3.1-8b-instruct:free',
+    call(messages, timeoutMs) {
+      return chatCompletions({
+        label: 'OpenRouter',
+        url: 'https://openrouter.ai/api/v1/chat/completions',
+        key: env('OPENROUTER_API_KEY'),
+        model: this.model(),
+        messages,
+        timeoutMs,
+        extraHeaders: {
+          'HTTP-Referer': env('SITE_URL') || 'https://animationguilduganda.com',
+          'X-Title': 'Guild Assistant',
+        },
+      })
+    },
+  },
+
   cloudflare: {
     needs: 'CLOUDFLARE_ACCOUNT_ID + CLOUDFLARE_API_TOKEN',
     configured: () => !!(env('CLOUDFLARE_ACCOUNT_ID') && env('CLOUDFLARE_API_TOKEN')),
@@ -83,26 +105,6 @@ const PROVIDERS = {
     },
   },
 
-  openrouter: {
-    needs: 'OPENROUTER_API_KEY',
-    configured: () => !!env('OPENROUTER_API_KEY'),
-    model: () => env('OPENROUTER_MODEL') || 'meta-llama/llama-3.1-8b-instruct:free',
-    call(messages, timeoutMs) {
-      return chatCompletions({
-        label: 'OpenRouter',
-        url: 'https://openrouter.ai/api/v1/chat/completions',
-        key: env('OPENROUTER_API_KEY'),
-        model: this.model(),
-        messages,
-        timeoutMs,
-        extraHeaders: {
-          'HTTP-Referer': env('SITE_URL') || 'https://animationguilduganda.com',
-          'X-Title': 'Guild Assistant',
-        },
-      })
-    },
-  },
-
   custom: {
     needs: 'LLM_API_KEY + LLM_BASE_URL + LLM_MODEL',
     configured: () => !!(env('LLM_API_KEY') && env('LLM_BASE_URL') && env('LLM_MODEL')),
@@ -121,11 +123,11 @@ const PROVIDERS = {
 }
 
 function providerOrder() {
-  const raw = env('LLM_PROVIDER_ORDER') || 'cloudflare,openrouter,custom'
+  // ← the only change from your original: openrouter first, cloudflare second
+  const raw = env('LLM_PROVIDER_ORDER') || 'openrouter,cloudflare,custom'
   return raw.split(',').map((s) => s.trim().toLowerCase()).filter((s) => PROVIDERS[s])
 }
 
-// Safe summary for the diagnostics endpoint: booleans and model names only, never secrets.
 export function providerStatus() {
   const out = {}
   for (const name of Object.keys(PROVIDERS)) {
@@ -139,8 +141,6 @@ export function providerStatus() {
   return { order: providerOrder(), providers: out }
 }
 
-// callLLM(systemPrompt, userMessage, { history }) -> { text, provider, ms }
-// Throws an Error whose message lists every provider failure (visible in Vercel logs).
 export async function callLLM(systemPrompt, userMessage, { history = [], ignoreCooldown = false } = {}) {
   const messages = [
     { role: 'system', content: systemPrompt },
