@@ -66,7 +66,7 @@ export const GUILD_CHUNKS = [
   kind: 'site',
   title: 'Sam Nungi — Vice Secretary',
   keywords: [
-    'sam nungi', 'vice secretary', 'animator', 'software developer', 'developer',
+    'sam nungi','nungi','nkurunungi', 'vice secretary', 'animator', 'software developer', 'developer',
     'rejuv', 'lead animator', 'tech', 'programmer', 'animation guild', 'executive'
   ],
   text: 'Sam Nungi is a Ugandan animator and software developer. He is the Vice Secretary of the Animation Guild Uganda and works as the Lead Animator at Rejuv.',
