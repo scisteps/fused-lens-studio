@@ -14,6 +14,11 @@ const STARTER_BUTTONS = [
   { label: 'Meet the committee', pageId: 'committee' },
 ]
 
+const GREETING_TEXT =
+  'Hello! I\'m the Guild Assistant for Animation Guild Uganda. ' +
+  'I can tell you about the Guild, help you sign up, show you the latest news, ' +
+  'or introduce the Executive Committee. What would you like to do?'
+
 const API_BASE = '/api/guild-assistant'
 
 export function GuildAssistant() {
@@ -27,6 +32,7 @@ export function GuildAssistant() {
   const [sending, setSending] = useState(false)
   const [showHeadlineIds, setShowHeadlineIds] = useState([])
   const transcriptRef = useRef(null)
+  const hasGreeted = useRef(false)
   const [heroHold, setHeroHold] = useState(true)
 
   const currentPageId = pageForPath(location.pathname)?.id || 'home'
@@ -50,6 +56,24 @@ export function GuildAssistant() {
       transcriptRef.current.scrollTop = transcriptRef.current.scrollHeight
     }
   }, [messages])
+
+  // Auto-greet when the panel first opens with no prior messages.
+  useEffect(() => {
+    if (isOpen && messages.length === 0 && !hasGreeted.current) {
+      hasGreeted.current = true
+      addMessage({
+        id: Date.now().toString(),
+        role: 'assistant',
+        text: GREETING_TEXT,
+        source: null,
+        buttons: STARTER_BUTTONS,
+        actions: [],
+        headlines: [],
+        mode: 'greeting',
+        timestamp: Date.now(),
+      })
+    }
+  }, [isOpen, messages.length, addMessage])
 
   const handleAction = useCallback((action) => {
     runAction(action, { navigate, pathname: location.pathname })
@@ -230,7 +254,7 @@ export function GuildAssistant() {
       </div>
 
       <div className="assistant__transcript" ref={transcriptRef} role="log" aria-live="polite">
-        {messages.length === 0 && starterRow}
+        {messages.length === 0 && !hasGreeted.current && starterRow}
         {messages.map(renderMessage)}
         {messages.length === 0 && browseRow}
       </div>
