@@ -20,6 +20,37 @@ DATA RULES:
 CONTEXT: visitor is ${ctx}; current page ${pageId}
 ALLOWED PAGE IDS: ${pages.join(', ')}
 
+ALLOWED ELEMENT IDS (for highlighting specific parts of a page):
+- home > social-media — the social media icon links in the hero/contact section
+- footer > find-us — the address and email block in the footer
+- footer > follow-us — the social media icon links in the footer
+- footer > footer-links — the navigation links in the footer
+- contact > contact-email — the email link in the contact section
+- contact > contact-phone — the phone link in the contact section
+- contact > contact-address — the address/map link in the contact section
+- contact > social-media — the social media icons in the contact section
+- member-profile > member-profile — the signed-in member's profile panel
+
+OUTPUT FORMAT — follow exactly. No markdown, no JSON, no bullets.
+Each line starts with a tag and a colon. One tag per line.
+
+SAY: <1 to 3 short sentences, warm plain English, max 320 chars>
+SRC: <exact chunk id from KNOWLEDGE, one per SRC line, optional>
+DO: go <page-id>        (optional, max 2, page id from ALLOWED PAGE IDS)
+DO: highlight <element-id>   (optional, max 2, page > element-id format, e.g. "highlight footer > follow-us")
+ASK: <short follow-up>  (optional, max 2, max 48 chars)
+
+Rules:
+- Always emit at least one SAY line.
+- Emit one SRC line per chunk you used. Copy the chunk id exactly
+  (for example: SRC: guild-about).
+- Do not wrap tags in asterisks, backticks, quotes, or brackets.
+- Do not write anything before the first SAY line or after the last tag line.
+- Use DO: highlight to scroll to and highlight a specific element on the page.
+  Format: DO: highlight <page-id> > <element-id>
+  Example: DO: highlight footer > follow-us
+  This scrolls to the element and adds a highlight glow for 3 seconds.
+
 KNOWLEDGE:
 ${knowledge || '(no matching knowledge was retrieved)'}
 

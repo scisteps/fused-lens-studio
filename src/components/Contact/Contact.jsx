@@ -174,7 +174,7 @@ const handleSubmit = async (e) => {
           >
             {/* Contact Details */}
             <motion.div className="contact__details" variants={itemVariants}>
-              <a href={`mailto:${studioInfo.email}`} className="contact__detail clickable">
+              <a href={`mailto:${studioInfo.email}`} className="contact__detail clickable" data-assistant="contact-email">
                 <span className="contact__detail-icon">
                   <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
                     <path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -204,6 +204,7 @@ const handleSubmit = async (e) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   className="contact__detail clickable"
+                  data-assistant="contact-address"
                 >
                   <span className="contact__detail-icon">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
@@ -227,7 +228,7 @@ const handleSubmit = async (e) => {
             </motion.div>
 
             {/* Social Links */}
-            <motion.div className="contact__social" variants={itemVariants}>
+            <motion.div className="contact__social" variants={itemVariants} data-assistant="social-media">
               <span className="contact__social-label">Follow Us</span>
               <div className="contact__social-links">
                 {Object.entries(studioInfo.social).map(([platform, url]) => (

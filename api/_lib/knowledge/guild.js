@@ -26,6 +26,12 @@ export const GUILD_CHUNKS = [
     label: 'Home page, Contact', show: { pageId: 'home', sectionId: 'contact' }
   },
   {
+    id: 'guild-social', kind: 'site', title: 'Social Media',
+    keywords: ['social', 'instagram', 'facebook', 'linkedin', 'follow', 'whatsapp', 'youtube'],
+    text: 'Follow the Animation Guild Uganda on Instagram, Facebook, and LinkedIn. Social media icons are in the footer Follow us section and the Contact section.',
+    label: 'Social media links', show: { pageId: 'footer', elementId: 'follow-us' }
+  },
+  {
     id: 'guild-events', kind: 'site', title: 'Events and News',
     keywords: ['events', 'news', 'workshops', 'screenings', 'festivals'],
     text: 'The Guild runs events, workshops, screenings, and festivals for Uganda\'s animation community. News is published at /news-events. Members read full articles; guests see headlines.',

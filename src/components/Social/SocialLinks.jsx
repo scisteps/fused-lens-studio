@@ -72,7 +72,7 @@ export function SocialLinks({ social, showLabels = false, className = '' }) {
   if (entries.length === 0) return null
 
   return (
-    <ul className={`social-links ${className}`.trim()}>
+    <ul className={`social-links ${className}`.trim()} data-assistant="social-media">
       {entries.map(([platform, url]) => (
         <li key={platform}>
           <a
@@ -82,6 +82,7 @@ export function SocialLinks({ social, showLabels = false, className = '' }) {
             className="social-links__link clickable"
             aria-label={socialLabel(platform)}
             title={socialLabel(platform)}
+            data-assistant={`social-${platform}`}
           >
             <SocialIcon platform={platform} />
             {showLabels && <span className="social-links__text">{socialLabel(platform)}</span>}

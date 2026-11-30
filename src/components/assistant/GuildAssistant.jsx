@@ -5,6 +5,7 @@ import { useAuth } from '../../lib/useAuth'
 import { useAssistant } from './AssistantProvider'
 import { runAction } from './runAction'
 import { pageById, pageForPath, PAGES } from '../../data/assistantSiteMap.js'
+import gsap from 'gsap'
 import './assistant.css'
 
 const STARTER_BUTTONS = [
@@ -15,7 +16,7 @@ const STARTER_BUTTONS = [
 ]
 
 const GREETING_TEXT =
-  'Hello! I\'m the Guild Assistant for Animation Guild Uganda. ' +
+  'Hello! I\'m Chat AGU, your assistant for Animation Guild Uganda. ' +
   'I can tell you about the Guild, help you sign up, show you the latest news, ' +
   'or introduce the Executive Committee. What would you like to do?'
 
@@ -31,6 +32,9 @@ export function GuildAssistant() {
   const [input, setInput] = useState('')
   const [sending, setSending] = useState(false)
   const [showHeadlineIds, setShowHeadlineIds] = useState([])
+  const [typewriterText, setTypewriterText] = useState('')
+  const [typewriterComplete, setTypewriterComplete] = useState(false)
+  const [browseExpanded, setBrowseExpanded] = useState(false)
   const transcriptRef = useRef(null)
   const hasGreeted = useRef(false)
   const [heroHold, setHeroHold] = useState(true)
@@ -58,26 +62,73 @@ export function GuildAssistant() {
   }, [messages])
 
   // Auto-greet when the panel first opens with no prior messages.
+  // Starts with empty text, then typewriter-animates the greeting,
+  // then reveals starter buttons one at a time with GSAP.
   useEffect(() => {
     if (isOpen && messages.length === 0 && !hasGreeted.current) {
       hasGreeted.current = true
+      setTypewriterText('')
+      setTypewriterComplete(false)
+
       addMessage({
         id: Date.now().toString(),
         role: 'assistant',
-        text: GREETING_TEXT,
+        text: '', // start empty — typewriter fills it in
         source: null,
         buttons: STARTER_BUTTONS,
         actions: [],
         headlines: [],
         mode: 'greeting',
+        typewriter: true,
         timestamp: Date.now(),
       })
+
+      // Typewriter effect: reveal one character at a time
+      let i = 0
+      const typeInterval = setInterval(() => {
+        setTypewriterText(GREETING_TEXT.slice(0, i + 1))
+        i++
+        if (i >= GREETING_TEXT.length) {
+          clearInterval(typeInterval)
+          setTypewriterComplete(true)
+        }
+      }, 35)
+
+      return () => clearInterval(typeInterval)
     }
   }, [isOpen, messages.length, addMessage])
 
+  // GSAP: fade in starter buttons one at a time after typewriter completes
+  useEffect(() => {
+    if (!typewriterComplete) return
+    STARTER_BUTTONS.forEach((_, idx) => {
+      gsap.to(`.starter-btn-${idx}`, {
+        opacity: 1,
+        y: 0,
+        duration: 0.5,
+        delay: idx * 0.12,
+        ease: 'power2.out',
+      })
+    })
+  }, [typewriterComplete])
+
+  // GSAP: expand/collapse browse section smoothly
+  useEffect(() => {
+    const grid = document.querySelector('.assistant__browse-grid')
+    if (!grid) return
+    if (browseExpanded) {
+      gsap.fromTo(grid,
+        { opacity: 0, height: 0 },
+        { opacity: 1, height: 'auto', duration: 0.35, ease: 'power2.out' }
+      )
+    } else {
+      gsap.to(grid, { opacity: 0, height: 0, duration: 0.25, ease: 'power2.in' })
+    }
+  }, [browseExpanded])
+
   const handleAction = useCallback((action) => {
     runAction(action, { navigate, pathname: location.pathname })
-    if (action.type === 'navigate' || action.type === 'scroll') {
+    if (action.type === 'navigate' || action.type === 'scroll' || action.type === 'highlight') {
       setIsOpen(false)
     }
   }, [navigate, location.pathname, setIsOpen])
@@ -176,9 +227,15 @@ export function GuildAssistant() {
 
   const renderMessage = (msg) => {
     const isUser = msg.role === 'user'
+    // Use typewriterText for the greeting message so it types out char by char
+    const displayText = msg.mode === 'greeting' && msg.typewriter ? typewriterText : msg.text
+    const showCursor = msg.mode === 'greeting' && msg.typewriter && !typewriterComplete
     return (
       <div className={`assistant__msg assistant__msg--${msg.role}`} key={msg.id}>
-        <div className="assistant__msg-bubble">{msg.text}</div>
+        <div className="assistant__msg-bubble">
+          {displayText}
+          {showCursor && <span className="typewriter-cursor">▋</span>}
+        </div>
         {!isUser && msg.source && (
           <div className="assistant__source">Source: {msg.source.label}</div>
         )}
@@ -193,40 +250,47 @@ export function GuildAssistant() {
         )}
         {!isUser && msg.buttons && msg.buttons.length > 0 && (
           <div className="assistant__buttons">
-            {msg.buttons.map((b) => (
-              <button key={b.label} type="button" className="assistant__btn assistant__btn--outline" onClick={() => handleButtonTap(b)}>
-                {b.label}
-              </button>
-            ))}
+            {msg.buttons.map((b, idx) => {
+              const isStarter = msg.mode === 'greeting'
+              return (
+                <button
+                  key={b.label}
+                  type="button"
+                  className={`assistant__btn ${isStarter ? 'assistant__btn--primary starter-btn-' + idx : 'assistant__btn--outline'}`}
+                  style={isStarter ? { opacity: 0, transform: 'translateY(12px)' } : undefined}
+                  onClick={() => handleButtonTap(b)}
+                >
+                  {b.label}
+                </button>
+              )
+            })}
           </div>
         )}
       </div>
     )
   }
 
-  const starterRow = (
-    <div className="assistant__starter">
-      {STARTER_BUTTONS.map((b) => (
-        <button key={b.label} type="button" className="assistant__btn assistant__btn--primary" onClick={() => handleButtonTap(b)}>
-          {b.label}
-        </button>
-      ))}
-    </div>
-  )
-
   const browseRow = (
-    <div className="assistant__browse">
-      <strong>Browse the site</strong>
-      <div className="assistant__browse-grid">
-        {PAGES.map((p) => {
-          if (p.guestOnly && signedIn) return null
-          return (
-            <button key={p.id} type="button" className="assistant__btn assistant__btn--browse" onClick={() => handleButtonTap({ label: p.label, pageId: p.id })}>
-              {p.label}
-            </button>
-          )
-        })}
+    <div className="assistant__browse" onClick={() => setBrowseExpanded((prev) => !prev)}>
+      <div className="assistant__browse-header">
+        <strong>Browse the site</strong>
+        <span className={`assistant__browse-chevron ${browseExpanded ? 'open' : ''}`}>▾</span>
       </div>
+      {browseExpanded && (
+        <div className="assistant__browse-grid">
+          {PAGES.map((p) => {
+            if (p.guestOnly && signedIn) return null
+            return (
+              <button key={p.id} type="button" className="assistant__btn assistant__btn--browse" onClick={(e) => {
+                e.stopPropagation()
+                handleButtonTap({ label: p.label, pageId: p.id })
+              }}>
+                {p.label}
+              </button>
+            )
+          })}
+        </div>
+      )}
     </div>
   )
 
@@ -236,27 +300,26 @@ export function GuildAssistant() {
       <button
         type="button"
         className="assistant__launcher"
-        aria-label="Ask the Guild"
+        aria-label="Open Chat AGU"
         onClick={() => setIsOpen(true)}
       >
-        Ask the Guild
+        Chat AGU
       </button>
     )
   }
 
   return (
-    <div className="assistant__panel" role="dialog" aria-label="Guild Assistant">
+    <div className="assistant__panel" role="dialog" aria-label="Chat AGU">
       <div className="assistant__header">
-        <h3>Guild Assistant</h3>
+        <h3>Chat AGU</h3>
         <button type="button" className="assistant__close" onClick={() => setIsOpen(false)} aria-label="Collapse chat">
           ×
         </button>
       </div>
 
       <div className="assistant__transcript" ref={transcriptRef} role="log" aria-live="polite">
-        {messages.length === 0 && !hasGreeted.current && starterRow}
         {messages.map(renderMessage)}
-        {messages.length === 0 && browseRow}
+        {messages.length > 0 && browseRow}
       </div>
 
       <div className="assistant__composer">
@@ -274,8 +337,6 @@ export function GuildAssistant() {
           </button>
         </form>
       </div>
-
-      {messages.length > 0 && browseRow}
     </div>
   )
 }

@@ -248,6 +248,41 @@
   cursor: not-allowed;
 }
 
+/* Typewriter cursor blink */
+.typewriter-cursor {
+  display: inline-block;
+  width: 8px;
+  animation: blink 1s step-end infinite;
+  color: var(--color-accent, #FD6500);
+  font-weight: 700;
+  margin-left: 2px;
+  vertical-align: middle;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+/* Browse section header (collapsible) */
+.assistant__browse-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.assistant__browse-chevron {
+  font-size: 10px;
+  line-height: 1;
+  transition: transform 0.2s ease;
+}
+
+.assistant__browse-chevron.open {
+  transform: rotate(180deg);
+}
+
 /* Mobile: bottom sheet */
 @media (max-width: 640px) {
   .assistant__panel {
@@ -268,4 +303,18 @@
   }
 }
 
-/* No transitions or keyframes — keep it static */
+/* Highlight glow for elements the assistant scrolls to */
+.assistant-highlight {
+  outline: 3px solid var(--color-accent, #FD6500);
+  outline-offset: 2px;
+  box-shadow: 0 0 20px rgba(253, 101, 0, 0.4);
+  border-radius: 4px;
+  animation: assistantHighlightPulse 3s ease-out forwards;
+}
+
+@keyframes assistantHighlightPulse {
+  0% { box-shadow: 0 0 20px rgba(253, 101, 0, 0.8); }
+  100% { box-shadow: 0 0 0 rgba(253, 101, 0, 0); }
+}
+
+/* Typewriter + GSAP animations used by Chat AGU */

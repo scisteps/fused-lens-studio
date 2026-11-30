@@ -67,7 +67,7 @@ export function Footer() {
             The phone number is deliberately left to the Contact section. */}
         <div className="footer__cols">
           {(studio.address || studio.email) && (
-            <section className="footer__col">
+            <section className="footer__col" data-assistant="find-us">
               <h2 className="footer__col-title">Find us</h2>
               <address className="footer__address">
                 {studio.address && <span>{studio.address}</span>}
@@ -81,7 +81,7 @@ export function Footer() {
           )}
 
           {studio.social && (
-            <section className="footer__col">
+            <section className="footer__col" data-assistant="follow-us">
               <h2 className="footer__col-title">Follow us</h2>
               <SocialLinks social={studio.social} />
             </section>
@@ -89,7 +89,7 @@ export function Footer() {
         </div>
 
         <div className="footer__bar">
-          <nav className="footer__links" aria-label="Footer">
+          <nav className="footer__links" aria-label="Footer" data-assistant="footer-links">
             {SECTION_LINKS.map(link => (
               <Link key={link.to} to={link.to}>{link.label}</Link>
             ))}

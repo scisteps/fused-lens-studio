@@ -94,6 +94,8 @@ export function parseReply(reply, retrievedChunks) {
     } else if (tag === 'DO') {
       const m = value.match(/^go\s+(\S+)/i)
       if (m) doActions.push({ type: 'go', pageId: m[1] })
+      const h = value.match(/^highlight\s+(.+)/i)
+      if (h) doActions.push({ type: 'highlight', elementId: h[1].trim() })
     } else if (tag === 'ASK') {
       if (value && value.length <= 48) askLines.push(value)
     }
@@ -112,10 +114,14 @@ export function parseReply(reply, retrievedChunks) {
   const validActions = []
   const buttons = []
   for (const action of doActions.slice(0, 2)) {
-    const page = pageById(action.pageId)
-    if (page) {
-      validActions.push({ type: 'navigate', pageId: action.pageId })
-      buttons.push({ label: page.label, pageId: action.pageId })
+    if (action.type === 'highlight') {
+      validActions.push(action)
+    } else {
+      const page = pageById(action.pageId)
+      if (page) {
+        validActions.push({ type: 'navigate', pageId: action.pageId })
+        buttons.push({ label: page.label, pageId: action.pageId })
+      }
     }
   }
 
@@ -123,10 +129,19 @@ export function parseReply(reply, retrievedChunks) {
   if (validSrcIds.length > 0) {
     const firstChunk = chunkById.get(validSrcIds[0])
     if (firstChunk.show) {
-      autoAction = {
-        type: 'scroll',
-        pageId: firstChunk.show.pageId,
-        sectionId: firstChunk.show.sectionId,
+      if (firstChunk.show.elementId) {
+        // Element-level highlight: pageId > elementId
+        autoAction = {
+          type: 'highlight',
+          elementId: `${firstChunk.show.pageId} > ${firstChunk.show.elementId}`,
+        }
+      } else if (firstChunk.show.sectionId) {
+        // Section-level scroll
+        autoAction = {
+          type: 'scroll',
+          pageId: firstChunk.show.pageId,
+          sectionId: firstChunk.show.sectionId,
+        }
       }
     }
   }
