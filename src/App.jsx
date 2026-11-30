@@ -126,7 +126,7 @@ function AppShell() {
           <Route path="/members" element={<Members />} />
           {/* The public directory of every signed-up member and their shareable
               portfolio links. Reads memberPortfolios only — never `users`. */}
-          <Route path="/portfolio" element={<Portfolio />} />
+           {/* <Route path="/portfolio" element={<Portfolio />} /> */}
           <Route path="/login" element={<Login />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/welcome" element={<Welcome />} />
