@@ -207,6 +207,7 @@ export const imageOptions = [
     { id: 'aoaac', label: 'aoaac', src:aoaac },
     { id: 'ikon', label: 'ikon', src:ikon },
     { id: 'afriff', label: 'afriff', src:afriff },
+    { id: 'aoaac2', label: 'aoaac', src:aoaac2 },
 
   { id: 'Meeting', label: 'Meeting', src:Meeting},
   { id: 'banners', label: 'banners', src:banners  },

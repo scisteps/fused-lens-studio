@@ -16,7 +16,7 @@ const NEWS_PATTERNS = ['news', 'latest', 'headlines', 'what is happening', "what
 
 const routerContext = { signedIn: false }
 
-export function route(message, context) {
+export async function route(message, context) {
   const m = String(message || '').trim()
   const lower = m.toLowerCase()
   const { pageId, signedIn } = context || {}
@@ -37,16 +37,23 @@ export function route(message, context) {
   return null
 }
 
+// Whole-word / whole-phrase match. Plain includes() made "what is this" a greeting ("hi" in
+// "this") and "your fees" a greeting ("yo" in "your").
+function hasPhrase(lower, phrase) {
+  const escaped = phrase.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(^|[^a-z0-9])${escaped}($|[^a-z0-9])`).test(lower)
+}
+
 function isGreeting(lower) {
   const words = lower.split(/\s+/).filter(Boolean)
   if (words.length <= 3) {
-    return GREETING_PATTERNS.some((p) => lower.includes(p))
+    return GREETING_PATTERNS.some((p) => hasPhrase(lower, p))
   }
   return false
 }
 
 function isThanks(lower) {
-  return THANKS_PATTERNS.some((p) => lower.includes(p)) && lower.split(/\s+/).length <= 4
+  return THANKS_PATTERNS.some((p) => hasPhrase(lower, p)) && lower.split(/\s+/).length <= 4
 }
 
 function matchNavigation(message, lower) {
@@ -58,12 +65,22 @@ function matchNavigation(message, lower) {
   for (const page of PAGES) {
     for (const alias of page.aliases) {
       if (target === alias || target.includes(alias)) {
-        const guestOnly = page.guestOnly && !routerContext.signedIn
+        // guestOnly pages (Sign Up, Log in) make no sense once the visitor is signed in.
+        const alreadyIn = page.guestOnly && routerContext.signedIn
+        if (alreadyIn) {
+          return {
+            mode: 'local',
+            text: `You're already signed in, so you don't need the ${page.label} page. Is there anything else I can help with?`,
+            source: null,
+            actions: [],
+            buttons: [],
+            headlines: [],
+            suggestions: ['Latest news', 'Meet the committee'],
+          }
+        }
         return {
           mode: 'local',
-          text: guestOnly
-            ? `That page is for signed-in members. You can log in or sign up first.`
-            : `Sure, I can help you go to ${page.label}.`,
+          text: `Sure, I can help you go to ${page.label}.`,
           source: null,
           actions: [{ type: 'navigate', pageId: page.id }],
           buttons: [{ label: page.label, pageId: page.id }],
@@ -98,7 +115,10 @@ function isNewsRequest(lower) {
 }
 
 function isMenuRequest(lower) {
-  return ['what pages', 'where can i go', 'menu', 'site map', 'sitemap', 'what can i do', 'options', 'help'].some((p) => lower.includes(p))
+  // Only short messages: "help" inside a real question ("help me understand the
+  // constitution") must reach the LLM instead of dumping the page menu.
+  if (lower.split(/\s+/).filter(Boolean).length > 5) return false
+  return ['what pages', 'where can i go', 'menu', 'site map', 'sitemap', 'what can i do', 'options', 'help'].some((p) => hasPhrase(lower, p))
 }
 
 function greetingReply(signedIn) {
