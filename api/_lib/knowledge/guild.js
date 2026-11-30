@@ -115,6 +115,19 @@ export const GUILD_CHUNKS = [
   label: 'About',
   show: { pageId: 'committee', sectionId: null }
 },
+{
+  id: 'guild-jay-joseph-vijay',
+  kind: 'site',
+  title: 'Jay Joseph Vijay — Vice President',
+  keywords: [
+    'jay joseph vijay', 'jay vijay', 'vijay', 'jay',
+    'vice president', 'vp', 'deputy president',
+    'executive', 'animation guild', 'leadership'
+  ],
+  text: 'Jay Joseph Vijay is the Vice President of the Animation Guild Uganda.',
+  label: 'Executive Committee',
+  show: { pageId: 'committee', sectionId: null }
+},
   {
     id: 'guild-mission', kind: 'site', title: 'Guild Mission and Belief',
     keywords: ['mission', 'belief', 'story', 'resonate', 'cultural', 'educational', 'social', 'economic', 'development', 'constitution'],
