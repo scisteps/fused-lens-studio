@@ -140,6 +140,36 @@ export const GUILD_CHUNKS = [
     label: 'Constitution, Article 6 Office Bearers Duties', show: null
   },
   {
+    id: 'exec-vice-president', kind: 'site', title: 'Vice President — Jay Vijay Joseph',
+    keywords: ['vice president', 'jay vijay joseph', 'vp', 'exec'],
+    text: 'Vice President of the Animation Guild Uganda: Jay Vijay Joseph. He supports the President in governance and oversees society's operations.',
+    label: 'Executive Committee', show: { pageId: 'committee', sectionId: null }
+  },
+  {
+    id: 'exec-vice-secretary', kind: 'site', title: 'Vice Secretary — Sam Nungi',
+    keywords: ['vice secretary', 'sam nungi', '2d animator', 'software engineer', 'rejuv animations', 'scisteps ug'],
+    text: 'Vice Secretary of the Animation Guild Uganda: Sam Nungi. He is a 2d animator and software engineer. He is also the founder of Rejuv animations and Scisteps UG.',
+    label: 'Executive Committee', show: { pageId: 'committee', sectionId: null }
+  },
+  {
+    id: 'exec-assistant-treasurer', kind: 'site', title: 'Assistant Treasurer — Kizito Mbuga',
+    keywords: ['assistant treasurer', 'kizito mbaga', 'kizito mbuga'],
+    text: 'Assistant Treasurer of the Animation Guild Uganda: Kizito Mbuga. He supports the Treasurer in financial management and reporting.',
+    label: 'Executive Committee', show: { pageId: 'committee', sectionId: null }
+  },
+  {
+    id: 'exec-richard-musinguzi', kind: 'site', title: 'Richard Musinguzi — Animator/Architect/Painter/Musician',
+    keywords: ['richard musinguzi', 'animator', 'architect', 'painter', 'musician', 'katoto', 'founder'],
+    text: 'Richard Musinguzi is a Ugandan animator, architect, painter, and musician. He is best known as the creator of Katoto and founder of Katoto.',
+    label: 'Creative Individuals', show: null
+  },
+  {
+    id: 'exec-prof-dipio', kind: 'site', title: 'Prof. Dominica Dipio — Filmmaker/Professor',
+    keywords: ['professor dominica dipio', 'prof. dominic dipio', 'catholic nun', 'filmmaker', 'author', 'professor of literature', 'makerere university', 'literature and film'],
+    text: 'Prof. Dominica Dipio (also known as Prof. Dominic Dipio) is a Ugandan Catholic nun, filmmaker, author, and professor of Literature and Film at Makerere University.',
+    label: 'Academics', show: null
+  },
+  {
     id: 'const-art7-9-general-elections', kind: 'constitution', title: 'Constitution — Articles 7-9 General Meetings and Elections',
     keywords: ['general meeting', 'annual general meeting', 'special general meeting', 'quorum', 'voting', 'election', 'removal', 'audit', 'financial year'],
     text: 'Articles 7-9: Annual General Meeting held yearly, notice required. Special General Meeting called by Executive Committee or one-third of voting members. Quorum 50% voting members. Voting simple majority, Chairperson casting vote on tie. Elections at AGM or special meeting. Removal requires written notice and hearing. Auditor appointed. Financial year 1 Jan to 31 Dec.',
