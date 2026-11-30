@@ -62,6 +62,60 @@ export const GUILD_CHUNKS = [
     label: 'Executive Committee', show: { pageId: 'committee', sectionId: null }
   },
   {
+  id: 'guild-sam-nungi',
+  kind: 'site',
+  title: 'Sam Nungi — Vice Secretary',
+  keywords: [
+    'sam nungi', 'vice secretary', 'animator', 'software developer', 'developer',
+    'rejuv', 'lead animator', 'tech', 'programmer', 'animation guild', 'executive'
+  ],
+  text: 'Sam Nungi is a Ugandan animator and software developer. He is the Vice Secretary of the Animation Guild Uganda and works as the Lead Animator at Rejuv.',
+  label: 'Executive Committee',
+  show: { pageId: 'committee', sectionId: null }
+},
+{
+  id: 'guild-kizito-mbuga',
+  kind: 'site',
+  title: 'Kizito Mbuga — Vice Treasurer',
+  keywords: [
+    'kizito mbuga', 'kizito', 'mbuga', 'vice treasurer', 'treasurer',
+    'finance', 'executive', 'animation guild'
+  ],
+  text: 'Kizito Mbuga is the Vice Treasurer of the Animation Guild Uganda.',
+  label: 'Executive Committee',
+  show: { pageId: 'committee', sectionId: null }
+},
+// ⚠️ Confirm her Guild role before adding this chunk.
+// Replace 'MEMBER_ROLE_HERE' with her actual role (e.g. 'Patron', 'Advisor', 'Member').
+// If she has no formal role, delete the "She is ... of the Animation Guild Uganda." sentence entirely.
+{
+  id: 'guild-dominic-dipio',
+  kind: 'site',
+  title: 'Prof. Dominic Dipio',
+  keywords: [
+    'dominic dipio', 'prof dipio', 'dr dipio', 'dipio',
+    'filmmaker', 'author', 'professor', 'literature', 'film',
+    'makerere', 'makerere university', 'ugandan filmmaker'
+  ],
+  text: 'Prof. Dominic Dipio is a Ugandan filmmaker, author, and Professor of Literature and Film at Makerere University. She is a MEMBER_ROLE_HERE of the Animation Guild Uganda.',
+  label: 'Executive Committee',
+  show: { pageId: 'committee', sectionId: null }
+},
+{
+  id: 'guild-richard-musinguzi',
+  kind: 'site',
+  title: 'Richard Musinguzi — Founder, Katoto Studios',
+  keywords: [
+    'richard musinguzi', 'musinguzi', 'richard',
+    'katoto', 'katoto studios', 'creator of katoto',
+    'animator', 'architect', 'painter', 'musician',
+    'studio founder', 'kampala'
+  ],
+  text: 'Richard Musinguzi is a Ugandan animator, architect, painter, and musician. He is best known as the creator of Katoto and the founder of Katoto Studios (Katoto).',
+  label: 'About',
+  show: { pageId: 'committee', sectionId: null }
+},
+  {
     id: 'guild-mission', kind: 'site', title: 'Guild Mission and Belief',
     keywords: ['mission', 'belief', 'story', 'resonate', 'cultural', 'educational', 'social', 'economic', 'development', 'constitution'],
     text: 'At Animation Guild Uganda, we believe every animator should tell a story that resonates deeply with those who view it. We, the members of the Animation Guild of Uganda, recognising the importance of animation and the wider digital creative arts sector to Uganda\'s cultural, educational, social and economic development, hereby establish this Constitution to provide a framework for professional development, representation, collaboration, ethical practice and sustainable growth of the animation industry in Uganda.',
