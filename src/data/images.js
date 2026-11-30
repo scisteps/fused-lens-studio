@@ -29,7 +29,7 @@ import Team from '../Images/ncdc/team.jpg';
 import aoaac from '../Images/alex/aoaac.jpg';
 import aoaac2 from '../Images/alex/aoaac2.jpg';
 import afriff from '../Images/alex/afriff.jpg';
-import ikon from '../Images/alex/ikon.jpg';
+import ikon from '../Images/alex/Ikon.jpg';
 
 export const heroSlides = [
   {
