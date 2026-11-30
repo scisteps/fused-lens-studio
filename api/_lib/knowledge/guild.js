@@ -45,8 +45,8 @@ export const GUILD_CHUNKS = [
   },
   {
     id: 'guild-alex-musisi', kind: 'site', title: 'Alex Musisi — Executive Secretary',
-    keywords: ['alex musisi', 'executive secretary', 'director', 'animation director', 'katoon mentor', 'media', 'founder', 'award', 'lecturer', 'trainer', 'entrepreneur'],
-    text: 'Alex Musisi is a Ugandan award-winning animation director and digital content consultant. He is also a lecturer, trainer, and entrepreneur. He founded Katoon Mentor Media Ltd and has won multiple awards. Alex Musisi is the Executive Secretary of the Animation Guild Uganda.',
+    keywords: ['alex musisi', 'executive secretary', 'director', 'animation director', 'katoon mentor', 'media', 'founder', 'award', 'lecturer', 'trainer', 'entrepreneur', 'art of african animation', 'ikon awards'],
+    text: 'Alex Musisi is a Ugandan award-winning animation director and digital content consultant. He is also a lecturer, trainer, and entrepreneur. He founded Katoon Mentor Media Ltd and has won multiple awards. \n\nThe Art of African Animated Content: This is a practical textbook and industry guide written for African animators, storytellers, and digital content creators. Drawing from real industry experience, this book explores the complete animation journey, from concept development and storytelling to character design, visual effects, sound, production pipelines, and emerging AI-powered tools. It is more than just a textbook — it is a practical guide and an inspiration source for the next generation of African animators, storytellers, and digital content creators.\n\nIKON Awards: The iKON Awards is Uganda\'s premier annual awards program recognizing excellence in film, television, and mainstream media across Uganda and the wider African continent. Animation Guild Uganda October 15, 2026 — This textbook was featured in the aoaac showcase (2 of 6).',
     label: 'Executive Committee', show: { pageId: 'committee', sectionId: null }
   },
   {
@@ -102,6 +102,60 @@ export const GUILD_CHUNKS = [
     keywords: ['news', 'ikon awards', 'african animation', 'afriff', 'globe awards', 'ncdc', 'u24', 'uganda film festival', 'grand launch', 'october 2026', 'september 2026', 'november 2026'],
     text: 'Recent News and Events: iKON Awards nominations (October 24, 2026) — The iKON Awards: Film & Television is Uganda\'s premier annual awards program recognizing excellence in film, television, and mainstream media across Uganda and the wider African continent. The Art of African Animation by Alex Musisi (October 15, 2026) — A practical textbook and industry guide written for African animators, storytellers, and digital creators. Ugandan Winners at the AFRIFF Globe Awards (November 7, 2026) — Ugandans nominated at the AFRIFF Globe Awards, the official prize-giving ceremony that closes the annual Africa International Film Festival (AFRIFF), held in Lagos, Nigeria. The NCDC U24 Stakeholder\'s meeting (October 20, 2026) — About launching U24 as the National Youth development & Education TV channel with stakeholders present. Uganda Film Festival 2026 (September 5, 2026) — Guild representation on stage to present industry awards and cement national visibility. Grand Launch (September 15, 2026) — This meeting was held at the Animation Guild Uganda headquarters at Katoto Studios.',
     label: 'News & Events page', show: { pageId: 'news', sectionId: null }
+  },
+  {
+    id: 'const-preamble-art1', kind: 'constitution', title: 'Constitution — Preamble and Article 1',
+    keywords: ['preamble', 'constitution', 'name', 'registered office', '51A kimera road', 'ntinda', 'kampala', 'animation guild of uganda', 'association', 'cooperative societies act'],
+    text: 'Constitution of the Animation Guild of Uganda. Preamble: We, the members of the Animation Guild of Uganda, recognising the importance of animation and the wider digital creative arts sector to Uganda\'s cultural, educational, social and economic development, hereby establish this Constitution to provide a framework for professional development, representation, collaboration, ethical practice and sustainable growth of the animation industry in Uganda. Article 1 — Name and Registered Office: 1.1 The name of the organisation shall be "Animation Guild of Uganda", hereinafter referred to as "the Guild". 1.2 The registered office of the Guild shall be situated at: 51A Kimera Road, Ntinda Kampala, Uganda. 1.3 The Guild may establish branches or chapters in Uganda as approved by the Executive Committee and in accordance with applicable law.',
+    label: 'Constitution, Preamble and Article 1', show: null
+  },
+  {
+    id: 'const-art2-objects', kind: 'constitution', title: 'Constitution — Article 2 Objects',
+    keywords: ['objects', 'article 2', 'animation industry', 'professional development', 'mentorship', 'training', 'workshops', 'screenings', 'competitions', 'festivals', 'collective representation', 'advocacy', 'intellectual property', 'resource centre', 'archives', 'meet the artist', 'bank accounts', 'websites', 'digital platforms'],
+    text: 'Article 2 — Objects of the Guild: 1. Build and promote a sound animation industry in Uganda and bring together animators and other professionals who contribute directly or indirectly to animation production for agreed common-interest projects. 2. Promote professional development through peer-to-peer sharing, mentorship, training, workshops, seminars and constructive critique of members\' work. 3. Support and encourage animation education and promote professional training methodologies. 4. Provide opportunities for members to showcase their work through exhibitions, screenings, competitions, festivals, expos and other industry events. 5. Recognise excellence and outstanding achievement in animation and related creative fields. 6. Promote public awareness and appreciation of animation through mass media, digital platforms, cultural festivals and educational programmes. 7. Act as a platform for collective representation, dialogue, advocacy and, where lawful, collective bargaining for the protection of members\' professional interests and rights. 8. Promote formalisation of the animation industry, professional standards, fair work practices, ethical conduct and a more organised and viable creative workforce. 9. Promote awareness and protection of intellectual property rights and encourage appropriate industry standards concerning work ethics and remuneration. 10. Encourage documentation, journalism, research, preservation and critical evaluation of animation history, productions, techniques and contemporary industry trends in Uganda and elsewhere. 11. Establish or support an Animation Resource Centre or other facilities for screenings, classes, exhibitions, workshops, seminars, research, archives and community engagement. 12. Establish and maintain archives of animation artwork, production materials, publications and other relevant records for education, research and cultural preservation. 13. Organise "Meet the Artist" and other professional networking events associated with screenings, expos, seminars and industry activities. 14. Establish funds and work with government agencies, development partners, funding agencies, educational institutions, private companies, NGOs and other organisations to advance the objects of the Guild. 15. Support charitable, social-benefit and welfare activities for members and the wider creative community. 16. Create referral and networking systems through which members may access lawful professional opportunities. 17. Acquire, lease, hold and use equipment, property and other assets necessary for the lawful advancement of the Guild\'s objects. 18. Open and operate bank accounts with reputable financial institutions in Uganda and, where lawful, elsewhere. 19. Create and maintain websites, digital platforms, publications and communication channels in furtherance of the Guild\'s objects. 20. Cooperate with like-minded associations, public bodies, educational institutions, cultural institutions, private-sector organisations and international partners. 21. Undertake any other lawful activity necessary or incidental to achieving the objects of the Guild.',
+    label: 'Constitution, Article 2 Objects', show: null
+  },
+  {
+    id: 'const-art3-membership', kind: 'constitution', title: 'Constitution — Article 3 Membership (short)',
+    keywords: ['membership', 'article 3', 'categories', 'professional', 'student', 'studio', 'corporate', 'honorary', 'patron', 'international'],
+    text: 'Article 3 Membership: Open to persons and organisations in East Africa connected with animation. Categories include Ordinary/Professional, Student, Studio/Corporate, Honorary/Patron, and International/Associate. Fees set by General Meeting on recommendation of Executive Committee.',
+    label: 'Constitution, Article 3 Membership', show: null
+  },
+  {
+    id: 'const-art4-rights-duties', kind: 'constitution', title: 'Constitution — Article 4 Rights and Duties',
+    keywords: ['rights', 'duties', 'article 4', 'vote', 'election', 'fees', 'resignation', 'suspension', 'expulsion'],
+    text: 'Article 4: Members have rights to participate, vote, stand for election, receive information, fair treatment. Duties include paying fees, participating constructively, protecting Guild reputation, complying with Constitution, respecting IP and ethics. Cessation through resignation, non-payment, death, or expulsion by two-thirds vote.',
+    label: 'Constitution, Article 4 Rights and Duties', show: null
+  },
+  {
+    id: 'const-art5-exec-committee', kind: 'constitution', title: 'Constitution — Article 5 Executive Committee',
+    keywords: ['executive committee', 'article 5', 'office bearers', 'chairperson', 'vice-chairperson', 'secretary', 'treasurer', 'election', 'term', 'quorum'],
+    text: 'Article 5: Executive Committee shall comprise Chairperson, Vice-Chairperson, Secretary, Assistant Secretary, Treasurer, Assistant Treasurer, and additional members. All elected must be paid-up voting members. Serve 2-year terms, eligible for re-election. Executive Committee manages Guild affairs, meets quarterly, quorum is simple majority.',
+    label: 'Constitution, Article 5 Executive Committee', show: null
+  },
+  {
+    id: 'const-art6-office-bearers', kind: 'constitution', title: 'Constitution — Article 6 Office Bearers Duties',
+    keywords: ['office bearers', 'chairperson', 'vice-chairperson', 'secretary', 'treasurer', 'duties', 'correspondence', 'notices', 'agenda', 'minutes', 'membership register', 'financial statements', 'budgets'],
+    text: 'Article 6: Chairperson presides and provides leadership. Vice-Chairperson assists. Secretary manages correspondence, notices, agendas, minutes, membership register, records. Assistant Secretary assists Secretary. Treasurer receives/account for funds, maintains books, issues receipts, prepares statements and budgets. Assistant Treasurer assists Treasurer.',
+    label: 'Constitution, Article 6 Office Bearers Duties', show: null
+  },
+  {
+    id: 'const-art7-9-general-elections', kind: 'constitution', title: 'Constitution — Articles 7-9 General Meetings and Elections',
+    keywords: ['general meeting', 'annual general meeting', 'special general meeting', 'quorum', 'voting', 'election', 'removal', 'audit', 'financial year'],
+    text: 'Articles 7-9: Annual General Meeting held yearly, notice required. Special General Meeting called by Executive Committee or one-third of voting members. Quorum 50% voting members. Voting simple majority, Chairperson casting vote on tie. Elections at AGM or special meeting. Removal requires written notice and hearing. Auditor appointed. Financial year 1 Jan to 31 Dec.',
+    label: 'Constitution, Articles 7-9 General Meetings and Elections', show: null
+  },
+  {
+    id: 'const-art10-12-finances-audit', kind: 'constitution', title: 'Constitution — Articles 10-12 Finances, Audit, Assets',
+    keywords: ['finances', 'audit', 'assets', 'trustees', 'financial year', 'subscriptions', 'donations', 'bank accounts', 'signatories'],
+    text: 'Articles 10-12: Guild funds from subscriptions, donations, grants, sponsorships, event income, training income. Funds used only for Guild objects. Bank accounts with approved institutions. Joint signatories (Chairperson, Treasurer, another). Proper books of account maintained. Financial year 1 Jan to 31 Dec. Auditor appointed/reviewer. Members may inspect books on written notice.',
+    label: 'Constitution, Articles 10-12 Finances, Audit, Assets', show: null
+  },
+  {
+    id: 'const-art13-14-15-16-17-18-19-dissol', kind: 'constitution', title: 'Constitution — Articles 13-19 Assets, Amendment, Dissolution, Liability',
+    keywords: ['amendment', 'dissolution', 'winding up', 'liability', 'indemnity', 'by-laws', 'conflict with law', 'general miscellaneous'],
+    text: 'Articles 13-19: Assets held per Ugandan law/trustees. Amendment requires 2/3 voting members. Dissolution requires 2/3 voting members, remaining assets to Ugandan body corporate with similar objects. No personal liability for members except by law or written undertaking. Office bearers accountable for negligence, breach, fraud, wilful misconduct. By-laws, policies, codes of conduct permitted. Where Constitution conflicts with mandatory Ugandan law, law prevails.',
+    label: 'Constitution, Articles 13-19 Assets, Amendment, Dissolution, Liability', show: null
   },
 ]
 export function findChunk(id) {
