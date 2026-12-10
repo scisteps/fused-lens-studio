@@ -1,4 +1,3 @@
-
 // server/lib/assistant/knowledge/guild.js
 
 export const LAST_REVIEWED = '2026-11-29'
@@ -86,7 +85,10 @@ export const GUILD_CHUNKS = [
     ],
     text: 'The Art of African Animation: This is a practical textbook and industry guide written for African animators, storytellers, and digital content creators. Written by Alex Musisi, the book draws from real industry experience and explores the complete animation journey, from concept development and storytelling to character design, visual effects, sound, production pipelines, and emerging AI-powered tools. It is more than just a textbook — it is a practical guide and an inspiration source for the next generation of African animators, storytellers, and digital content creators.\n\nThe book was featured in the Animation Guild Uganda showcase on October 15, 2026, as part of the AO AAC showcase (2 of 6).',
     label: 'Books and Publications',
-    show: { pageId: 'news', sectionId: null }
+    // FIX: was { pageId: 'news', sectionId: null } — that made a second chunk
+    // claim the `news` nav target and blanked the homepage. This is supplementary
+    // info, not a nav destination.
+    show: null
   },
 
   {
@@ -106,27 +108,29 @@ export const GUILD_CHUNKS = [
     show: { pageId: 'committee', sectionId: null }
   },
 
-{
-  id: 'guild-nsibicat',
-  kind: 'site',
-  title: 'Nsibicat',
-  keywords: [
-    'nsibicat',
-    'nsibirwa',
-    'cathy',
-    'cathy nsibirwa',
-    'guardians of nature',
-    'illustrator',
-    'ugandan illustrator',
-    'handmade dolls',
-    'character dolls',
-    'animation',
-    'creative artist'
-  ],
-  text: 'Nsibicat, also known as Cathy Nsibirwa, is a Ugandan illustrator and creative artist. She is the creator of Guardians of Nature, an illustrated comic. She also creates handmade dolls inspired by animated characters.',
-  label: 'Guild Creative Community',
-  show: { pageId: 'committee', sectionId: null }
-},
+  {
+    id: 'guild-nsibicat',
+    kind: 'site',
+    title: 'Nsibicat',
+    keywords: [
+      'nsibicat',
+      'nsibirwa',
+      'cathy',
+      'cathy nsibirwa',
+      'guardians of nature',
+      'illustrator',
+      'ugandan illustrator',
+      'handmade dolls',
+      'character dolls',
+      'animation',
+      'creative artist'
+    ],
+    text: 'Nsibicat, also known as Cathy Nsibirwa, is a Ugandan illustrator and creative artist. She is the creator of Guardians of Nature, an illustrated comic. She also creates handmade dolls inspired by animated characters.',
+    // FIX: was 'Guild Creative Community' — the only chunk with that label,
+    // which breaks renderers that group/switch on `label`. Match the committee.
+    label: 'Executive Committee',
+    show: { pageId: 'committee', sectionId: null }
+  },
 
   {
     id: 'guild-raymond-malinga',
