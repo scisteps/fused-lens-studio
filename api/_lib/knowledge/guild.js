@@ -96,14 +96,14 @@ export const GUILD_CHUNKS = [
     kind: 'site',
     title: 'Dr. Juliet Kategaya Nsiima — Treasurer',
     keywords: [
-      'juliet', 'nsiima', 'kategaya', 'treasurer',
+      'juliet', 'julie', 'nsiima', 'kategaya', 'treasurer',
       'makerere', 'lecturer', 'graphic designer',
       'animation designer', 'bauhouse', 'consultant',
       'new vision', 'monitor', 'kyambogo', 'isbat',
       'doctorate', 'phd', 'painting', 'interior design',
       'special effects', 'uganda consulate', 'guangzhou'
     ],
-    text: 'Dr. Juliet Kategaya Nsiima is a Graphic and Animation Designer. She is a lecturer in animation at Makerere University and a consultant for Bauhouse Designers (U) Ltd, an animation design training consultancy based in Kampala, Uganda. Bauhouse Designers (U) Ltd is involved in capacity building of students from secondary to university levels in the fields of creative illustration, graphic design, and animation design.\n\nAcademic Background: Juliet holds a Bachelor of Arts degree in Industrial and Fine Art, majoring in Painting and Graphic Design. She also holds a Master\'s and a Doctoral degree in Art Design Theory, majoring in Interior Design and Animation respectively.\n\nProfessional Experience: She has worked as a graphic designer at Uganda\'s two leading newspapers, The New Vision and Daily Monitor. From 2000 to 2019, she served as the editorial and PR consultant for the Uganda Consulate in Guangzhou, People\'s Republic of China.\n\nTeaching Experience: She has lectured at Kyambogo University (2021) and ISBAT University (2022–2024), teaching graphic design, animation, special effects, and research.\n\nDr. Juliet Kategaya Nsiima is the Treasurer of the Animation Guild Uganda.',
+    text: 'Dr. Juliet Kategaya Nsiima is the Treasurer of the Animation Guild Uganda. she is a Graphic and Animation Designer. She is a lecturer in animation at Makerere University and a consultant for Bauhouse Designers (U) Ltd, an animation design training consultancy based in Kampala, Uganda. Bauhouse Designers (U) Ltd is involved in capacity building of students from secondary to university levels in the fields of creative illustration, graphic design, and animation design. Academic Background: Juliet holds a Bachelor of Arts degree in Industrial and Fine Art, majoring in Painting and Graphic Design. She also holds a Master\'s and a Doctoral degree in Art Design Theory, majoring in Interior Design and Animation respectively. Professional Experience: She has worked as a graphic designer at Uganda\'s two leading newspapers, The New Vision and Daily Monitor. From 2000 to 2019, she served as the editorial and PR consultant for the Uganda Consulate in Guangzhou, People\'s Republic of China. Teaching Experience: She has lectured at Kyambogo University (2021) and ISBAT University (2022–2024), teaching graphic design, animation, special effects, and research. ',
     label: 'Executive Committee',
     show: { pageId: 'committee', sectionId: null }
   },
