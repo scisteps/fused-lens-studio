@@ -38,8 +38,6 @@ export function GuildAssistant() {
   const transcriptRef = useRef(null)
   const hasGreeted = useRef(false)
   const [heroHold, setHeroHold] = useState(true)
-  // Typewriter state for non-greeting messages
-  const [typewriterStep, setTypewriterStep] = useState(0)
   const [typewriterTexts, setTypewriterTexts] = useState({})
 
   const currentPageId = pageForPath(location.pathname)?.id || 'home'
@@ -100,6 +98,50 @@ export function GuildAssistant() {
       return () => clearInterval(typeInterval)
     }
   }, [isOpen, messages.length, addMessage])
+
+  // Typewriter effect for assistant messages (not greeting)
+  useEffect(() => {
+    // Find the latest assistant message that isn't a greeting and isn't complete
+    const latestMsg = messages
+      .slice()
+      .reverse()
+      .find(
+        (m) => m.role === 'assistant' && m.mode !== 'greeting' && !typewriterTexts[m.id]
+      )
+
+    if (!latestMsg) return
+
+    // Initialize typewriter step for this message if not already started
+    const existingSteps = typewriterTexts
+    if (!existingSteps[latestMsg.id]) {
+      setTypewriterTexts((prev) => ({ ...prev, [latestMsg.id]: 0 }))
+    }
+
+    // Start typewriter interval for this message
+    const step = existingSteps[latestMsg.id] || 0
+    if (step >= latestMsg.text.length) {
+      // Already complete, mark as done
+      setTypewriterTexts((prev) => ({ ...prev, [latestMsg.id]: true }))
+      return
+    }
+
+    const interval = setInterval(() => {
+      setTypewriterTexts((prev) => ({
+        ...prev,
+        [latestMsg.id]: prev[latestMsg.id] + 1,
+      }))
+      const newStep = prev[latestMsg.id] + 1
+      if (newStep >= latestMsg.text.length) {
+        clearInterval(interval)
+        setTypewriterTexts((prev) => ({
+          ...prev,
+          [latestMsg.id]: true, // mark complete
+        }))
+      }
+    }, 35)
+
+    return () => clearInterval(interval)
+  }, [messages, typewriterTexts])
 
   // GSAP: fade in starter buttons one at a time after typewriter completes
   useEffect(() => {
@@ -229,7 +271,13 @@ export function GuildAssistant() {
   const renderMessage = (msg) => {
     const isUser = msg.role === 'user'
     // Use typewriterText for the greeting message so it types out char by char
-    const displayText = msg.mode === 'greeting' && msg.typewriter ? typewriterText : msg.text
+    // For non-greeting messages, use the per-message typewriter progress
+    const isGreeting = msg.mode === 'greeting' && msg.typewriter
+    const displayText = isGreeting
+      ? typewriterText
+      : typewriterTexts[msg.id] !== true
+      ? msg.text.slice(0, typewriterTexts[msg.id] || 0)
+      : msg.text
     const showCursor = msg.mode === 'greeting' && msg.typewriter && !typewriterComplete
     return (
       <div className={`assistant__msg assistant__msg--${msg.role}`} key={msg.id}>
