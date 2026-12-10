@@ -38,7 +38,6 @@ export function GuildAssistant() {
   const transcriptRef = useRef(null)
   const hasGreeted = useRef(false)
   const [heroHold, setHeroHold] = useState(true)
-  const [typewriterTexts, setTypewriterTexts] = useState({})
 
   const currentPageId = pageForPath(location.pathname)?.id || 'home'
 
