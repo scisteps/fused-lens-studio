@@ -317,4 +317,17 @@
   100% { box-shadow: 0 0 0 rgba(253, 101, 0, 0); }
 }
 
+/* Page indicator */
+.assistant__page-indicator {
+  padding: 4px 8px;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--color-text-secondary, #666);
+}
+
+.assistant__page-label {
+  color: var(--color-primary, #1890ff);
+  font-weight: 500;
+}
+
 /* Typewriter + GSAP animations used by Chat AGU */

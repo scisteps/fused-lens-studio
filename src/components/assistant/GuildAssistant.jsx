@@ -361,6 +361,13 @@ export function GuildAssistant() {
     <div className="assistant__panel" role="dialog" aria-label="Chat AGU">
       <div className="assistant__header">
         <h3>Chat AGU</h3>
+        <div className="assistant__page-indicator">
+          {currentPageId && (
+            <span className="assistant__page-label">
+              {pageById(currentPageId)?.label || currentPageId}
+            </span>
+          )}
+        </div>
         <button type="button" className="assistant__close" onClick={() => setIsOpen(false)} aria-label="Collapse chat">
           ×
         </button>
