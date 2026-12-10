@@ -38,6 +38,9 @@ export function GuildAssistant() {
   const transcriptRef = useRef(null)
   const hasGreeted = useRef(false)
   const [heroHold, setHeroHold] = useState(true)
+  // Typewriter state for non-greeting messages
+  const [typewriterStep, setTypewriterStep] = useState(0)
+  const [typewriterTexts, setTypewriterTexts] = useState({})
 
   const currentPageId = pageForPath(location.pathname)?.id || 'home'
 
@@ -128,9 +131,7 @@ export function GuildAssistant() {
 
   const handleAction = useCallback((action) => {
     runAction(action, { navigate, pathname: location.pathname })
-    if (action.type === 'navigate' || action.type === 'scroll' || action.type === 'highlight') {
-      setIsOpen(false)
-    }
+    // Do NOT auto-close the chat; keep it open unless the user closes it manually
   }, [navigate, location.pathname, setIsOpen])
 
   const sendMessage = useCallback(async (e, override) => {
@@ -219,7 +220,7 @@ export function GuildAssistant() {
       const page = pageById(button.pageId)
       if (page) {
         navigate(page.path)
-        setIsOpen(false)
+        // Do NOT auto-close; keep chat open for user
       }
     }
     sendMessage(null, button.label)
