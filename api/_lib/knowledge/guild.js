@@ -125,10 +125,10 @@ export const GUILD_CHUNKS = [
       'animation',
       'creative artist'
     ],
-    text: 'Nsibicat, also known as Cathy Nsibirwa, is a Ugandan illustrator and creative artist. She is the creator of Guardians of Nature, an illustrated comic. She also creates handmade dolls inspired by animated characters.',
+    text: 'Nsibicat is a Ugandan illustrator and creative artist, she is the creator of Guardians of Nature, an illustrated comic and she also creates handmade dolls inspired by animated characters.',
     // FIX: was 'Guild Creative Community' — the only chunk with that label,
     // which breaks renderers that group/switch on `label`. Match the committee.
-    label: 'Executive Committee',
+    label: 'Artist',
     show: { pageId: 'committee', sectionId: null }
   },
 
@@ -152,7 +152,7 @@ export const GUILD_CHUNKS = [
       'rejuv', 'lead animator', 'tech', 'programmer',
       'animation guild', 'executive'
     ],
-    text: 'Sam Nungi is a Ugandan animator and software developer. He is the Vice Secretary of the Animation Guild Uganda and works as the Lead Animator at Rejuv.',
+    text: 'Sam Nungi is a Ugandan animator and software engineer. He is the Vice Secretary of the Animation Guild Uganda and the Lead Animator, Rejuv team.',
     label: 'Executive Committee',
     show: { pageId: 'committee', sectionId: null }
   },
