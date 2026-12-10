@@ -123,7 +123,7 @@ export const GUILD_CHUNKS = [
     'animation',
     'creative artist'
   ],
-  text: 'Nsibicat, also known as Cathy Nsibirwa, is a Ugandan illustrator and creative artist. She is the creator of Guardians of Nature, an illustrated creative project. She also creates handmade dolls inspired by animated characters.',
+  text: 'Nsibicat, also known as Cathy Nsibirwa, is a Ugandan illustrator and creative artist. She is the creator of Guardians of Nature, an illustrated comic. She also creates handmade dolls inspired by animated characters.',
   label: 'Guild Creative Community',
   show: { pageId: 'committee', sectionId: null }
 },
