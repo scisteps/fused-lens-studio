@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { useScrollProgress } from '../../hooks'
 import { studioInfo } from '../../data/content'
-import logoImage from '../../Images/agumainlogo.png';
+import logoImage from '../../Images/primary logo.png';
 
 
 import { useLocation, useNavigate } from 'react-router-dom'
