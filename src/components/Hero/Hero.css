@@ -94,16 +94,16 @@
   width: 600px;
   position: relative;
   height: 600px;
-  margin-bottom: -450px;  
-    margin-left: -90px;   /* ← gap between Lottie and tagline */
+  margin-bottom: -400px;  
+    margin-left: -50px;   /* ← gap between Lottie and tagline */
    }
    @media (max-width: 768px) {
    .hero__lottie {
-  width: 500px;
+  width: 430px;
   position: relative;
   height: 500px;
   margin-bottom: -350px;  
-    margin-left: -90px;   /* ← gap between Lottie and tagline */
+    margin-left: -20px;   /* ← gap between Lottie and tagline */
    }}
 
 /* ---- Title / tagline ---- */

@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import { useSiteContent } from '../../lib/useSiteContent'
 import { SocialLinks } from '../Social'
 import './Footer.css'
-
+import primarylogo from '../../Images/primary logo.png';
 // Section links are hashes on the main page, so they are written as '/#id'.
 // AppShell watches the hash and scrolls once the page has painted, which means
 // the same footer works from the main page and from every other route.
@@ -33,7 +33,7 @@ export function Footer() {
           {/* Logo + floating particles wrapper */}
           <div className="footer__logo-wrap">
             <img
-              src="/agumainlogo.png"
+              src={primarylogo}
               alt={studio.name || 'Animation Guild Uganda'}
               className="footer__logo"
             />
